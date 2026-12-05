@@ -273,6 +273,10 @@
     .contact-actions .btn{min-height:48px;text-decoration:none;}
     .btn-outline{border-color:var(--green);color:var(--green);background:transparent;}
     .btn-outline:hover{background:var(--light);transform:translateY(-1px);}
+    @media (max-width:520px){
+      .contact-actions{flex-direction:column;}
+      .contact-actions .btn{width:100%;white-space:nowrap;font-size:14px;padding:12px 8px;}
+    }
 
     footer{background:var(--green-deep);color:var(--light);padding:22px 0;font-size:13px;}
 
