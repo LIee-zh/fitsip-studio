@@ -412,7 +412,11 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
   outline:3px solid var(--orange);outline-offset:1px;background:var(--white);
 }
 .form-row{display:grid;gap:14px;}
-.form-submit{justify-self:start;}
+/* the send button and the plain-HTML reset button sit side by side */
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.form-submit,.form-reset{justify-self:start;}
+.form-reset{background:var(--white);color:var(--green);border:1px solid #B9CDC1;}
+.form-reset:hover{background:var(--light);border-color:var(--green);}
 .form-note{
   font-size:13.5px;color:var(--muted);background:var(--cream);
   border:1px dashed #C3D2C8;border-radius:10px;padding:10px 12px;

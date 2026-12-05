@@ -83,8 +83,9 @@
           <section class="form-card" aria-labelledby="form-title">
             <h2 id="form-title">메시지 보내기</h2>
             <!-- The form is here for the design, not for sending: it has no
-                 action attribute and the only button is type="button", so
-                 nothing can leave the page (this is a static HTML/CSS site). -->
+                 action attribute, the send button is type="button" and the
+                 other one is type="reset", so nothing can leave the page
+                 (this is a static HTML/CSS site). -->
             <form class="contact-form" aria-describedby="form-note">
               <div class="form-row">
                 <div class="field">
@@ -115,7 +116,12 @@
                 <label for="f-message">메시지</label>
                 <textarea id="f-message" name="message" placeholder="찾고 있는 것을 알려주세요..."></textarea>
               </div>
-              <button class="btn btn-primary form-submit" type="button">메시지 보내기</button>
+              <div class="form-actions">
+                <button class="btn btn-primary form-submit" type="button">메시지 보내기</button>
+                <!-- a reset button is plain HTML: the browser empties every field
+                     by itself, so no script is needed -->
+                <button class="btn btn-outline form-reset" type="reset">양식 지우기</button>
+              </div>
               <p class="form-note" id="form-note">이 양식은 디자인 시연용입니다. 이 사이트는 정적 페이지(HTML·CSS만 사용, 서버 없음)이므로 버튼으로 전송할 수 없습니다. 이메일로 연락해 주세요.</p>
             </form>
             <div class="contact-actions">

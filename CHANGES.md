@@ -40,6 +40,7 @@ file with an inline stylesheet, and the images were still inlined.
 | 12 | Skip link, `:focus-visible` rings, `aria-current`, `aria-hidden` decorations, `lang` per language folder | accessibility |
 | 13 | `a11y-check.html` (a duplicate copy of the old page kept only for accessibility testing) was deleted | one source of truth, no duplicate site |
 | 14 | Weekday names, durations and coach labels are localised in all five languages | coherent user experience per language |
+| 15 | A **Clear form** button (`<button type="reset">`, plain HTML) sits next to *Send message* | visitors can empty the demonstration form in one click; a reset button needs no script, while a per-field clear button would require JavaScript and was therefore not added |
 
 ### What stayed the same
 

@@ -83,8 +83,9 @@
           <section class="form-card" aria-labelledby="form-title">
             <h2 id="form-title">Send a message</h2>
             <!-- The form is here for the design, not for sending: it has no
-                 action attribute and the only button is type="button", so
-                 nothing can leave the page (this is a static HTML/CSS site). -->
+                 action attribute, the send button is type="button" and the
+                 other one is type="reset", so nothing can leave the page
+                 (this is a static HTML/CSS site). -->
             <form class="contact-form" aria-describedby="form-note">
               <div class="form-row">
                 <div class="field">
@@ -115,7 +116,12 @@
                 <label for="f-message">Message</label>
                 <textarea id="f-message" name="message" placeholder="Tell us what you&#x27;re looking for..."></textarea>
               </div>
-              <button class="btn btn-primary form-submit" type="button">Send message</button>
+              <div class="form-actions">
+                <button class="btn btn-primary form-submit" type="button">Send message</button>
+                <!-- a reset button is plain HTML: the browser empties every field
+                     by itself, so no script is needed -->
+                <button class="btn btn-outline form-reset" type="reset">Clear form</button>
+              </div>
               <p class="form-note" id="form-note">This form is a design demonstration. The site is static (HTML and CSS, no server), so the button cannot send anything — please e-mail the studio instead.</p>
             </form>
             <div class="contact-actions">

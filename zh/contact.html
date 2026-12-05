@@ -83,8 +83,9 @@
           <section class="form-card" aria-labelledby="form-title">
             <h2 id="form-title">发送留言</h2>
             <!-- The form is here for the design, not for sending: it has no
-                 action attribute and the only button is type="button", so
-                 nothing can leave the page (this is a static HTML/CSS site). -->
+                 action attribute, the send button is type="button" and the
+                 other one is type="reset", so nothing can leave the page
+                 (this is a static HTML/CSS site). -->
             <form class="contact-form" aria-describedby="form-note">
               <div class="form-row">
                 <div class="field">
@@ -115,7 +116,12 @@
                 <label for="f-message">留言</label>
                 <textarea id="f-message" name="message" placeholder="请告诉我们您想了解什么……"></textarea>
               </div>
-              <button class="btn btn-primary form-submit" type="button">发送留言</button>
+              <div class="form-actions">
+                <button class="btn btn-primary form-submit" type="button">发送留言</button>
+                <!-- a reset button is plain HTML: the browser empties every field
+                     by itself, so no script is needed -->
+                <button class="btn btn-outline form-reset" type="reset">清空表单</button>
+              </div>
               <p class="form-note" id="form-note">此表单仅用于设计演示。本站是纯静态页面（只有 HTML 与 CSS，没有服务器），按钮无法真正发送内容——请改用邮件联系工作室。</p>
             </form>
             <div class="contact-actions">

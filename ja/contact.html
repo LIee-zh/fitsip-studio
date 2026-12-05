@@ -83,8 +83,9 @@
           <section class="form-card" aria-labelledby="form-title">
             <h2 id="form-title">メッセージを送る</h2>
             <!-- The form is here for the design, not for sending: it has no
-                 action attribute and the only button is type="button", so
-                 nothing can leave the page (this is a static HTML/CSS site). -->
+                 action attribute, the send button is type="button" and the
+                 other one is type="reset", so nothing can leave the page
+                 (this is a static HTML/CSS site). -->
             <form class="contact-form" aria-describedby="form-note">
               <div class="form-row">
                 <div class="field">
@@ -115,7 +116,12 @@
                 <label for="f-message">メッセージ</label>
                 <textarea id="f-message" name="message" placeholder="ご希望をお聞かせください…"></textarea>
               </div>
-              <button class="btn btn-primary form-submit" type="button">メッセージを送信</button>
+              <div class="form-actions">
+                <button class="btn btn-primary form-submit" type="button">メッセージを送信</button>
+                <!-- a reset button is plain HTML: the browser empties every field
+                     by itself, so no script is needed -->
+                <button class="btn btn-outline form-reset" type="reset">入力を消す</button>
+              </div>
               <p class="form-note" id="form-note">このフォームはデザインの見本です。このサイトは静的ページ（HTML と CSS のみ、サーバーなし）のため、ボタンから送信することはできません。メールでご連絡ください。</p>
             </form>
             <div class="contact-actions">
