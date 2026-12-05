@@ -130,7 +130,7 @@ table{border-collapse:collapse;width:100%;}
   padding:0 2px 8px;margin-bottom:9px;border-bottom:1px solid rgba(18,48,40,.10);
 }
 .side-rail-head span{font-size:9.5px;letter-spacing:.4px;color:var(--muted);font-weight:800;line-height:1.2;}
-.side-count{font-size:10px;font-weight:800;color:var(--orange);white-space:nowrap;}
+.side-count{font-size:11px;font-weight:800;color:var(--orange);white-space:nowrap;}
 .side-list{position:relative;display:flex;flex-direction:column;gap:1px;}
 .side-list::before{content:"";position:absolute;left:9px;top:9px;bottom:9px;width:1px;background:rgba(18,48,40,.18);}
 .side-item{
@@ -160,7 +160,7 @@ section{padding:34px 0;}
 .page-head p{color:var(--muted);font-size:15px;}
 
 .eyebrow{
-  font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+  font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;
   color:#5B7065;margin-bottom:10px;
 }
 .hero .eyebrow{color:var(--light);}
@@ -193,7 +193,7 @@ section{padding:34px 0;}
   aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
 }
 .hero-art video{width:100%;height:100%;object-fit:cover;display:block;background:#000;}
-.hero-media figcaption{font-size:12px;color:var(--light);margin-top:8px;}
+.hero-media figcaption{font-size:13px;color:var(--light);margin-top:8px;}
 
 .card{
   background:var(--white);border:1px solid var(--light);border-radius:var(--radius);
@@ -215,7 +215,7 @@ section{padding:34px 0;}
   background:var(--light);border-radius:var(--radius);padding:22px;
 }
 .stats .num{display:block;font-size:28px;font-weight:800;color:var(--green);line-height:1.15;}
-.stats .lab{display:block;font-size:13px;color:var(--muted);}
+.stats .lab{display:block;font-size:14px;color:var(--muted);}
 
 .why-list{border-top:1px solid var(--light);}
 .why-item{padding:14px 0;border-bottom:1px solid var(--light);}
@@ -254,7 +254,7 @@ section{padding:34px 0;}
 }
 .class-top,.pt-top,.food-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
 .class-name,.pt-name,.food-name{font-size:15px;font-weight:700;color:var(--green);}
-.class-meta,.pt-meta,.food-meta,.class-desc,.food-note{font-size:13px;color:var(--muted);}
+.class-meta,.pt-meta,.food-meta,.class-desc,.food-note{font-size:14px;color:var(--muted);}
 .class-desc{font-size:13.5px;color:var(--ink);}
 
 .class-tag,.pt-tag{
@@ -269,14 +269,14 @@ section{padding:34px 0;}
   background:var(--cream);border:1px solid var(--light);border-radius:10px;padding:10px 12px;
 }
 .food-kcal{font-size:14px;font-weight:700;color:var(--green);margin-bottom:6px;}
-.food-kcal span{font-size:12px;font-weight:600;color:var(--muted);}
+.food-kcal span{font-size:12.5px;font-weight:600;color:var(--muted);}
 .nutri-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .nutri-cols .v{font-size:14px;font-weight:700;color:var(--ink);}
-.nutri-cols .k{font-size:11px;color:var(--muted);}
+.nutri-cols .k{font-size:12px;color:var(--muted);}
 
 .allergen-row{display:flex;flex-wrap:wrap;gap:6px;}
 .allergen{
-  font-size:11px;font-weight:600;color:var(--muted);background:var(--light);
+  font-size:12px;font-weight:600;color:var(--muted);background:var(--light);
   border-radius:6px;padding:3px 9px;
 }
 
@@ -299,12 +299,12 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 .block-list{margin-top:8px;}
 .block-row{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--light);}
 .block-row:last-child{border-bottom:none;}
-.block-min{font-weight:700;color:var(--green);font-size:13px;}
+.block-min{font-weight:700;color:var(--green);font-size:13.5px;}
 .block-t{font-weight:600;font-size:13.5px;}
 .block-f{font-size:12.5px;color:var(--muted);}
 
 .muscle-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
-.muscle-chip{font-size:12px;font-weight:600;color:var(--green);background:var(--light);border-radius:6px;padding:4px 10px;}
+.muscle-chip{font-size:12.5px;font-weight:600;color:var(--green);background:var(--light);border-radius:6px;padding:4px 10px;}
 
 .menu-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 2px;}
 .menu-tabs a{
@@ -313,12 +313,12 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 }
 .menu-tabs a:hover{border-color:var(--green);color:var(--green);}
 
-.menu-note{font-size:13px;color:var(--muted);margin:12px 0 4px;}
+.menu-note{font-size:14px;color:var(--muted);margin:12px 0 4px;}
 .menu-group{padding:18px 0 4px;scroll-margin-top:20px;}
 .menu-group h3{font-size:17px;margin-bottom:10px;}
 
 .ing-list{list-style:disc;padding-left:20px;margin:8px 0;}
-.ing-list li{font-size:13px;color:var(--ink);padding:2px 0;}
+.ing-list li{font-size:14px;color:var(--ink);padding:2px 0;}
 
 /* ---- 09. membership -------------------------------------------------- */
 .plans{display:grid;grid-template-columns:1fr;gap:18px;padding:22px 0;}
@@ -358,7 +358,7 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 .story p{font-size:15px;margin-bottom:10px;}
 .story p:last-child{margin-bottom:0;}
 
-.team-card .role{font-size:13px;color:var(--orange);font-weight:700;margin-bottom:6px;}
+.team-card .role{font-size:13.5px;color:var(--orange);font-weight:700;margin-bottom:6px;}
 .team-icon{
   width:52px;height:52px;border-radius:14px;background:var(--light);
   display:flex;align-items:center;justify-content:center;color:var(--green);margin-bottom:12px;
@@ -389,18 +389,18 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 .info a{color:var(--green);text-decoration:underline;text-underline-offset:2px;}
 .info-note{
   margin-top:18px;padding-top:14px;border-top:1px solid var(--light);
-  font-size:12.5px;color:var(--muted);line-height:1.6;
+  font-size:13.5px;color:var(--muted);line-height:1.6;
 }
 
 .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 16px;}
-.contact-small{font-size:13px;color:var(--muted);}
+.contact-small{font-size:14px;color:var(--muted);}
 
 /* demo form: styled like a real form, but it has no action and no submit
    button (type="button"), so nothing can leave the page */
 .form-card form{display:grid;gap:14px;margin-top:4px;}
 .field{display:grid;gap:6px;}
-.field label{font-size:13px;font-weight:700;color:var(--green);}
-.field .hint{font-size:12px;color:var(--muted);font-weight:400;}
+.field label{font-size:14px;font-weight:700;color:var(--green);}
+.field .hint{font-size:13px;color:var(--muted);font-weight:400;}
 .field input,.field select,.field textarea{
   width:100%;font:inherit;font-size:14px;color:var(--ink);
   background:var(--cream);border:1px solid #C3D2C8;border-radius:10px;
@@ -414,12 +414,12 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 .form-row{display:grid;gap:14px;}
 .form-submit{justify-self:start;}
 .form-note{
-  font-size:12.5px;color:var(--muted);background:var(--cream);
+  font-size:13.5px;color:var(--muted);background:var(--cream);
   border:1px dashed #C3D2C8;border-radius:10px;padding:10px 12px;
 }
 
 /* ---- 12. footer ------------------------------------------------------ */
-.site-footer{background:var(--green-deep);color:var(--light);padding:22px 0;font-size:13px;}
+.site-footer{background:var(--green-deep);color:var(--light);padding:22px 0;font-size:13.5px;}
 .site-footer a{color:var(--white);text-decoration:underline;text-underline-offset:2px;}
 .site-footer p{max-width:var(--wrap);margin:0 auto;padding:0 20px;}
 
