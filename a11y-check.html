@@ -265,15 +265,14 @@
     .info dl{font-size:14px;}
     .info dt{font-weight:700;color:var(--green);margin-top:10px;}
     .info dd{color:var(--ink);margin:2px 0 0;}
-    .form{background:var(--white);border:1px solid var(--light);border-radius:16px;padding:22px;}
-    .form h2{font-size:18px;color:var(--green);margin-bottom:12px;}
-    .field{margin-bottom:14px;}
-    .field label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;}
-    .field input, .field select, .field textarea{
-      width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--light);border-radius:10px;
-      background:var(--cream);color:var(--ink);font-family:inherit;font-size:16px;}
-    .field label{font-weight:700;}
-    .field textarea{min-height:88px;resize:vertical;}
+    .contact-card{background:var(--white);border:1px solid var(--light);border-radius:16px;padding:22px;}
+    .contact-card h2{font-size:18px;color:var(--green);margin-bottom:12px;}
+    .contact-card p{font-size:14px;line-height:1.65;color:var(--ink);margin:0 0 12px;}
+    .contact-card .contact-small{font-size:13px;color:var(--muted);margin:0;}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 16px;}
+    .contact-actions .btn{min-height:48px;text-decoration:none;}
+    .btn-outline{border-color:var(--green);color:var(--green);background:transparent;}
+    .btn-outline:hover{background:var(--light);transform:translateY(-1px);}
 
     footer{background:var(--green-deep);color:var(--light);padding:22px 0;font-size:13px;}
 
@@ -305,17 +304,6 @@
     .exit-go:hover{background:var(--orange-deep);border-color:var(--orange-deep);}
     .exit-stay:focus-visible,.exit-go:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
 
-    /* per-field clear button */
-    .field-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
-    .field-head label{margin-bottom:0;}
-    .field-clear{min-height:44px;padding:0 14px;border:1px solid var(--light);border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease;}
-    .field-clear:hover{background:var(--light);border-color:var(--green);color:var(--green);}
-    .field-clear:active{transform:scale(.97);}
-    .field-error{color:#b3261e;font-size:13px;line-height:1.5;margin:6px 0 0;}
-    .field-error.hidden{display:none;}
-    .field-error:empty{display:none;}
-    #name[aria-invalid="true"],#email[aria-invalid="true"]{border-color:#b3261e;}
-    @media (prefers-reduced-motion:reduce){.field-clear{transition:none;}}
     .exit-screen{position:fixed;inset:0;background:var(--green-deep);display:flex;align-items:center;justify-content:center;z-index:80;padding:24px;text-align:center;}
     .exit-screen.hidden{display:none;}
     .exit-screen h2{font-size:26px;color:#fff;margin-bottom:10px;}
@@ -333,8 +321,6 @@
       .exit-link{margin-left:2px;padding:8px 6px;}
     }
 
-    #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--green-deep);color:var(--white);padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;}
-    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
     @media (min-width:768px){
       .burger{display:none;}
@@ -354,7 +340,6 @@
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto;}
-      #toast{transition:none;}
     }
   
     /* ---------- side rail: where you are on the site ---------- */
@@ -467,18 +452,6 @@
       <h2 id="exitScreenTitle" data-i18n="exit_screen_title">You have left the website</h2>
       <p data-i18n="exit_screen_sub">Thanks for visiting Fit &amp; Sip Studio. It is safe to close this window now.</p>
       <button type="button" class="btn btn-primary" id="exitBack" data-i18n="exit_screen_btn">Return to the site</button>
-    </div>
-  </div>
-
-  <!-- Clear-field confirmation -->
-  <div class="exit-modal hidden" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearTitle" aria-describedby="clearBody">
-    <div class="exit-card">
-      <h2 id="clearTitle" data-i18n="ct_clear_title">Clear this field?</h2>
-      <p id="clearBody"></p>
-      <div class="exit-actions">
-        <button type="button" class="exit-stay" id="clearCancel" data-i18n="ct_clear_cancel">Keep it</button>
-        <button type="button" class="exit-go" id="clearYes" data-i18n="ct_clear_yes">Clear</button>
-      </div>
     </div>
   </div>
 
@@ -738,7 +711,7 @@
       <div class="page-head">
         <div class="eyebrow" data-i18n="ct_eyebrow">Get in touch</div>
         <h1 id="ct-title" data-i18n="ct_title">Contact us</h1>
-        <p data-i18n="ct_sub">Questions about classes, the café or membership? Send a message and the studio team will reply.</p>
+        <p data-i18n="ct_sub">Questions about classes, the café or membership? Here is how to reach the studio team.</p>
       </div>
 
       <div class="grid" style="padding:20px 0 28px;">
@@ -756,66 +729,19 @@
           </dl>
         </div>
 
-        <form class="form" id="contactForm" novalidate>
-          <h2 data-i18n="ct_send">Send a message</h2>
-          <div class="field">
-            <div class="field-head">
-              <label for="name" data-i18n="ct_name">Name</label>
-              <button class="field-clear" type="button" data-clear="name" data-i18n="ct_clear">Clear</button>
-            </div>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-            <p class="field-error hidden" id="err-name" role="alert"></p>
+        <div class="contact-card">
+          <h2 data-i18n="ct_send">How to reach us</h2>
+          <p data-i18n="ct_static_lead">This website is a static course project built with HTML, CSS and JavaScript only. There is no server or database behind it, so a submission form could not really send anything &mdash; that is why this page has no form.</p>
+          <p data-i18n="ct_static_how">Send an e-mail instead. Tell us which class or coach you are interested in, the days that suit you and whether you are new to training; the studio replies within one working day.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry" data-i18n="ct_static_mail">E-mail the studio</a>
+            <a class="btn btn-outline" href="tel:+8615881132511"><span data-i18n="ct_call">Call</span>&nbsp;+86 158 8113 2511</a>
           </div>
-          <div class="field">
-            <div class="field-head">
-              <label for="email" data-i18n="ct_email_label">Email</label>
-              <button class="field-clear" type="button" data-clear="email" data-i18n="ct_clear">Clear</button>
-            </div>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-            <p class="field-error hidden" id="err-email" role="alert"></p>
-          </div>
-          <div class="field">
-            <div class="field-head">
-              <label for="phone" data-i18n="ct_phone_label">Phone</label>
-              <button class="field-clear" type="button" data-clear="phone" data-i18n="ct_clear">Clear</button>
-            </div>
-            <input id="phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-          <div class="field">
-            <div class="field-head">
-              <label for="interest" data-i18n="ct_interest">I'm interested in</label>
-              <button class="field-clear" type="button" data-clear="interest" data-i18n="ct_clear">Clear</button>
-            </div>
-            <select id="interest" name="interest">
-              <option data-i18n="ct_opt1">First trial class</option>
-              <option data-i18n="ct_opt5">Group class</option>
-              <option data-i18n="ct_opt6">Personal training</option>
-              <option data-i18n="ct_opt2">Monthly / Annual membership</option>
-              <option data-i18n="ct_opt3">Café visit</option>
-              <option data-i18n="ct_opt4">Other question</option>
-            </select>
-          </div>
-          <div class="field">
-            <div class="field-head">
-              <label for="message" data-i18n="ct_msg">Message</label>
-              <button class="field-clear" type="button" data-clear="message" data-i18n="ct_clear">Clear</button>
-            </div>
-            <textarea id="message" name="message" placeholder="" data-i18n-placeholder="ct_placeholder"></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit" data-i18n="ct_submit">Send message</button>
-
-          <div class="field" style="margin-top:22px;">
-            <label for="checkEmail" data-i18n="ct_check_label">Already sent a message? Check the status</label>
-            <div style="display:flex;gap:8px;align-items:stretch;">
-              <input id="checkEmail" name="checkEmail" type="email" autocomplete="email" placeholder="you@email.com" style="flex:1 1 auto;min-width:0;">
-              <button class="btn" type="button" id="checkBtn" data-i18n="ct_check" style="border:1px solid var(--green);color:var(--green);background:transparent;white-space:nowrap;">Check</button>
-            </div>
-            <p id="checkOut" role="status" style="margin:8px 0 0;font-size:14px;line-height:1.5;min-height:20px;"></p>
-          </div>
-        </form>
+          <p class="contact-small" data-i18n="ct_static_privacy">Nothing is collected here: no form data, no cookies, no tracking. Only your language choice is saved, and only in your own browser.</p>
+        </div>
       </div>
 
-      <div class="note" data-i18n="ct_note">Submitting writes your request straight into the studio database, so the coaches see it the same day. Someone replies by e-mail within one working day. You can check the status below.</div>
+      <div class="note" data-i18n="ct_note">Fit &amp; Sip Studio is a student course project (Haaga-Helia). It is a static site &mdash; HTML, CSS and JavaScript only, with no server, database or form. Address, prices and contact details are fictional examples for the assignment.</div>
     </div>
   </section>
 
@@ -886,23 +812,12 @@
     <div class="wrap">Fit &amp; Sip Studio, Chengdu &middot; <span data-i18n="footer_hours">Open Mon&ndash;Fri 06:30&ndash;21:00, Sat&ndash;Sun 09:00&ndash;17:00</span> &middot; <a href="mailto:lieeoe_zzhzz@163.com" style="color:var(--light);">lieeoe_zzhzz@163.com</a> &middot; <a href="#view-home" id="footExit" style="color:var(--light);text-decoration:underline;" data-i18n="nav_exit">Exit site</a></div>
   </footer>
 
-  <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    /* contact form goes into the studio database, not into a mail client */
-    var SB_URL = "https://eiyktgdsnilhimypgghk.supabase.co";
-    var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpeWt0Z2RzbmlsaGlteXBnZ2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MjUxMTEsImV4cCI6MjExMDQwMTExMX0.xcjKMrRI2jIW52wsUjMUpk1-0lAUPg_hYAX0BJAnyJA";
-
     var btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
     btn.addEventListener('click', function(){
       var open = links.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-
-    var toast = document.getElementById('toast'), timer;
-    function showToast(msg){
-      toast.textContent = msg; toast.classList.add('show');
-      clearTimeout(timer); timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
-    }
 
     /* ===================== i18n dictionary ===================== */
     var I18N = {
@@ -942,18 +857,23 @@
         c2_role:'Cycle coach', c2_title:'Indoor cycling', c2_sub:'Runs morning cycle classes focused on cardio, rhythm and steady effort.',
         c3_role:'Mobility coach', c3_title:'Stretch & recovery', c3_sub:'Guides mobility classes that help members recover between harder sessions.',
         val_title:'What we value', val1:'Personal coaching in small classes, not large drop-in crowds.', val2:'Honest whole-ingredient food and drinks, with clear ingredients on the menu.', val3:'A friendly studio where members are recognised between visits.', val4:'Sustainable habits that last past the first few weeks.',
-        ct_eyebrow:'Get in touch', ct_title:'Contact us', ct_sub:'Questions about classes, the café or membership? Send a message and the studio team will reply.',
+        ct_eyebrow:'Get in touch', ct_title:'Contact us', ct_sub:'Questions about classes, the café or membership? Here is how to reach the studio team.',
         ct_clear:'Clear', ct_clear_title:'Clear this field?', ct_clear_body:'This removes what you typed in the “{f}” field. It cannot be undone.', ct_clear_body_sel:'This resets the “{f}” choice to the first option.', ct_clear_cancel:'Keep it', ct_clear_yes:'Clear it', ct_clear_done:'“{f}” cleared', ct_clear_empty:'Nothing typed in this field yet.',
         err_name:'Please enter your name.', err_email_empty:'Please enter your e-mail address.', err_email_fmt:'The e-mail address needs an “@”, for example aino@example.com.',
         ct_details:'Studio details', ct_address:'Address', ct_phone:'Phone', ct_email:'Email', ct_hours:'Opening hours',
-        ct_send:'Send a message', ct_name:'Name', ct_email_label:'Email', ct_interest:"I'm interested in", ct_opt1:'First trial class', ct_opt2:'Monthly / Annual membership', ct_opt3:'Café visit', ct_opt4:'Other question',
-        ct_msg:'Message', ct_placeholder:"Tell us what you're looking for...", ct_submit:'Send message', ct_note:'Submitting writes your request straight into the studio database, so the coaches see it the same day. Someone replies by e-mail within one working day. You can check the status below.',
+        ct_send:'How to reach us', ct_name:'Name', ct_email_label:'Email', ct_interest:"I'm interested in", ct_opt1:'First trial class', ct_opt2:'Monthly / Annual membership', ct_opt3:'Café visit', ct_opt4:'Other question',
+        ct_msg:'Message', ct_placeholder:"Tell us what you're looking for...", ct_submit:'Send message', ct_note:'Fit & Sip Studio is a student course project (Haaga-Helia). It is a static site — HTML, CSS and JavaScript only, with no server, database or form. Address, prices and contact details are fictional examples for the assignment.',
+        ct_static_lead:'This website is a static course project built with HTML, CSS and JavaScript only. There is no server or database behind it, so a submission form could not really send anything — that is why this page has no form.',
+        ct_static_how:'Send an e-mail instead. Tell us which class or coach you are interested in, the days that suit you and whether you are new to training; the studio replies within one working day.',
+        ct_static_mail:'E-mail the studio',
+        ct_call:'Call',
+        ct_static_privacy:'Nothing is collected here: no form data, no cookies, no tracking. Only your language choice is saved, and only in your own browser.',
         d_ingredients:'Ingredients', d_allergens:'Allergens', d_back:'Back to menu',
         nutri_protein:'Protein', nutri_carbs:'Carbs', nutri_fat:'Fat', nutri_transfat:'Trans fat', nutri_caf:'Caffeine', nutri_serving:'/ serving',
         footer_hours:'Open Mon–Fri 06:30–21:00, Sat–Sun 09:00–17:00', toast_sent:'Request received (prototype placeholder)',
         skip_to_main:'Skip to main content',
         exit_nav:'Exit', nav_exit:'Exit site', exit_title:'Leaving Fit & Sip Studio?',
-        exit_sub:'Anything you typed but did not send will be lost when you leave. Your language setting is kept.',
+        exit_sub:'Nothing is saved when you leave: the site only remembers your language choice, in this browser.',
         exit_stay:'Stay on the site', exit_go:'Yes, exit',
         exit_screen_title:'You have left the website',
         exit_screen_sub:'Thanks for visiting Fit & Sip Studio. It is safe to close this window now.',
@@ -995,18 +915,23 @@
         c2_role:'单车教练', c2_title:'室内单车', c2_sub:'带晨课单车，注重心肺、节奏与稳定出力。',
         c3_role:'柔韧教练', c3_title:'拉伸与恢复', c3_sub:'指导柔韧课程，帮助学员在高强度课之间恢复。',
         val_title:'我们的价值', val1:'小班个性化指导，而非拥挤的大课。', val2:'实在的天然食材，菜单标注清晰配料。', val3:'友善的工作室，会员再次到访都能被认出。', val4:'可持续、能坚持过最初几周的习惯。',
-        ct_eyebrow:'取得联系', ct_title:'联系我们', ct_sub:'对课程、咖啡馆或会员方案有疑问？留言后工作室团队会回复。',
+        ct_eyebrow:'取得联系', ct_title:'联系我们', ct_sub:'想了解课程、咖啡馆或会员？这里是联系工作室的方式。',
         ct_clear:'清除', ct_clear_title:'清除这一栏？', ct_clear_body:'将清空“{f}”栏已填写的内容，清除后无法恢复。', ct_clear_body_sel:'将把“{f}”的选择恢复为第一个选项。', ct_clear_cancel:'保留', ct_clear_yes:'确认清除', ct_clear_done:'已清除“{f}”栏内容', ct_clear_empty:'这一栏还没有填写内容。',
         err_name:'请填写姓名。', err_email_empty:'请填写邮箱。', err_email_fmt:'邮箱地址需包含“@”，例如 aino@example.com。',
         ct_details:'工作室信息', ct_address:'地址', ct_phone:'电话', ct_email:'邮箱', ct_hours:'营业时间',
-        ct_send:'发送留言', ct_name:'姓名', ct_email_label:'邮箱', ct_interest:'我感兴趣于', ct_opt1:'首节体验课', ct_opt2:'月度 / 年度会员', ct_opt3:'到店喝咖啡', ct_opt4:'其他问题',
-        ct_msg:'留言', ct_placeholder:'请告诉我们您想了解什么……', ct_submit:'发送留言', ct_note:'提交后留言直接写入工作室的数据库，教练台当天就能看到；一个工作日内会有人用邮件回复你。进度可以在下方查询。',
+        ct_send:'如何联系我们', ct_name:'姓名', ct_email_label:'邮箱', ct_interest:'我感兴趣于', ct_opt1:'首节体验课', ct_opt2:'月度 / 年度会员', ct_opt3:'到店喝咖啡', ct_opt4:'其他问题',
+        ct_msg:'留言', ct_placeholder:'请告诉我们您想了解什么……', ct_submit:'发送留言', ct_note:'Fit & Sip Studio 是 Haaga-Helia 的学生课程项目，站点为纯静态页面（仅 HTML、CSS 与 JavaScript），没有服务器、数据库，也没有表单。地址、价格与联系方式均为作业用的虚构示例。',
+        ct_static_lead:'本站是纯静态的课程作业，只用 HTML、CSS 和 JavaScript 写成。背后没有服务器和数据库，提交表单无法真正送出任何内容，因此这一页刻意不放表单。',
+        ct_static_how:'请直接发邮件：说明想上的课程或教练、方便的时间，以及是否第一次训练，工作室会在一个工作日内回复。',
+        ct_static_mail:'发送邮件',
+        ct_call:'致电',
+        ct_static_privacy:'本站不收集任何数据：没有表单数据、没有 Cookie、没有统计。只有语言选择会保存下来，而且只存在你自己的浏览器里。',
         d_ingredients:'配料', d_allergens:'过敏原', d_back:'返回菜单',
         nutri_protein:'蛋白质', nutri_carbs:'碳水', nutri_fat:'脂肪', nutri_transfat:'反式脂肪', nutri_caf:'咖啡因', nutri_serving:'/ 每份',
         footer_hours:'营业时间 周一至周五 06:30–21:00，周六周日 09:00–17:00', toast_sent:'已收到请求（原型占位提示）',
         skip_to_main:'跳到主要内容',
         exit_nav:'退出', nav_exit:'退出网站', exit_title:'确定要退出网站吗？',
-        exit_sub:'离开后，尚未发送的表单内容将被清空，语言设置会保留。',
+        exit_sub:'离开后不会保存任何内容：本站只在这个浏览器里记住你的语言选择。',
         exit_stay:'留在此页', exit_go:'确认退出',
         exit_screen_title:'已退出网站',
         exit_screen_sub:'感谢你访问 Fit & Sip Studio。现在可以安全关闭此窗口。',
@@ -1150,7 +1075,7 @@
         val4:'몇 주를 넘어 계속되는 지속 가능한 습관.',
         ct_eyebrow:'연락하기',
         ct_title:'문의하기',
-        ct_sub:'수업, 카페, 멤버십에 대해 궁금한 점이 있으신가요? 메시지를 보내면 스튜디오 팀이 답변드립니다.',
+        ct_sub:'수업, 카페, 멤버십이 궁금하신가요? 스튜디오에 연락하는 방법입니다.',
         ct_clear:'지우기',
         ct_clear_title:'이 항목을 지울까요?',
         ct_clear_body:'“{f}” 항목에 입력한 내용이 삭제됩니다. 되돌릴 수 없습니다.',
@@ -1167,7 +1092,7 @@
         ct_phone:'전화',
         ct_email:'이메일',
         ct_hours:'운영 시간',
-        ct_send:'메시지 보내기',
+        ct_send:'연락 방법',
         ct_name:'이름',
         ct_email_label:'이메일',
         ct_opt1:'첫 체험 수업',
@@ -1176,7 +1101,12 @@
         ct_opt4:'기타 문의',
         ct_msg:'메시지',
         ct_submit:'메시지 보내기',
-        ct_note:'보내면 요청이 스튜디오 데이터베이스에 바로 저장되어 코치가 당일에 확인합니다. 영업일 기준 1일 내에 이메일로 답변드립니다. 아래에서 상태를 확인할 수 있습니다.',
+        ct_note:'Fit & Sip Studio는 Haaga-Helia 학생 과제 프로젝트입니다. 서버·데이터베이스·폼이 없는 정적 사이트(HTML, CSS, JavaScript)이며, 주소와 가격, 연락처는 과제용 가상 예시입니다.',
+        ct_static_lead:'이 사이트는 HTML, CSS, JavaScript만 사용한 정적 과제 프로젝트입니다. 서버와 데이터베이스가 없어 제출 폼은 실제로 아무것도 보낼 수 없기 때문에, 이 페이지에는 의도적으로 폼을 두지 않았습니다.',
+        ct_static_how:'대신 이메일로 알려 주세요. 원하는 수업이나 코치, 가능한 요일, 운동 경험 유무를 적어 주시면 영업일 기준 1일 안에 답변드립니다.',
+        ct_static_mail:'이메일 보내기',
+        ct_call:'전화',
+        ct_static_privacy:'이 사이트는 아무 정보도 수집하지 않습니다. 폼 데이터, 쿠키, 추적이 모두 없으며 언어 선택만 사용자의 브라우저에 저장됩니다.',
         d_ingredients:'재료',
         d_allergens:'알레르기 유발 성분',
         d_back:'메뉴로 돌아가기',
@@ -1192,7 +1122,7 @@
         exit_nav:'나가기',
         nav_exit:'사이트 나가기',
         exit_title:'Fit & Sip 스튜디오를 떠나시겠어요?',
-        exit_sub:'입력했지만 보내지 않은 내용은 나가면 사라집니다. 언어 설정은 유지됩니다.',
+        exit_sub:'나가면 아무것도 저장되지 않습니다. 이 브라우저에는 언어 선택만 남습니다.',
         exit_stay:'사이트에 머물기',
         exit_go:'네, 나가기',
         exit_screen_title:'웹사이트를 나갔습니다',
@@ -1237,18 +1167,23 @@
         c2_role:'Pyöräilyohjaaja', c2_title:'Sisäpyöräily', c2_sub:'Vetää aamupyöräilyä, keskittyen kardioon, rytmiin ja tasaiseen suoritukseen.',
         c3_role:'Liikkuvuusohjaaja', c3_title:'Venytys ja palautuminen', c3_sub:'Ohjaa liikkuvuustunteja, jotka auttavat palautumaan kovempien välissä.',
         val_title:'Arvomme', val1:'Henkilökohtainen ohjaus pienissä ryhmissä, ei isoissa väkijoukoissa.', val2:'Rehelliset kokonaisraaka-aineet, selkeät ainesosat menussa.', val3:'Ystävällinen studio, jossa jäsenet tunnistetaan käyntien välillä.', val4:'Kestävät tavat, jotka jatkuvat ensimmäisten viikkojen jälkeen.',
-        ct_eyebrow:'Ota yhteyttä', ct_title:'Yhteystiedot', ct_sub:'Kysymyksiä tunneista, kahvilasta tai jäsenyydestä? Lähetä viesti, studion tiimi vastaa.',
+        ct_eyebrow:'Ota yhteyttä', ct_title:'Yhteystiedot', ct_sub:'Kysymyksiä tunneista, kahvilasta tai jäsenyydestä? Näin tavoitat studion tiimin.',
         ct_clear:'Tyhjennä', ct_clear_title:'Tyhjennetäänkö tämä kenttä?', ct_clear_body:'Kentän “{f}” sisältö poistetaan. Toimintoa ei voi perua.', ct_clear_body_sel:'Kentän “{f}” valinta palautetaan ensimmäiseen vaihtoehtoon.', ct_clear_cancel:'Pidä', ct_clear_yes:'Tyhjennä', ct_clear_done:'Kenttä “{f}” tyhjennetty', ct_clear_empty:'Tähän kenttään ei ole vielä kirjoitettu mitään.',
         err_name:'Kirjoita nimesi.', err_email_empty:'Kirjoita sähköpostiosoitteesi.', err_email_fmt:'Sähköpostiosoitteessa pitää olla “@”, esimerkiksi aino@example.com.',
         ct_details:'Studion tiedot', ct_address:'Osoite', ct_phone:'Puhelin', ct_email:'Sähköposti', ct_hours:'Aukioloajat',
-        ct_send:'Lähetä viesti', ct_name:'Nimi', ct_email_label:'Sähköposti', ct_interest:'Olen kiinnostunut', ct_opt1:'Tutustumistunti', ct_opt2:'Kuukausi / Vuosi jäsenyys', ct_opt3:'Kahvilakäynti', ct_opt4:'Muu kysymys',
-        ct_msg:'Viesti', ct_placeholder:'Kerro, mitä etsit...', ct_submit:'Lähetä viesti', ct_note:'Lähetys kirjoittaa pyynnön suoraan studion tietokantaan, joten valmentajat näkevät sen samana päivänä. Joku vastaa sähköpostilla yhden arkipäivän kuluessa. Tila näkyy alta.',
+        ct_send:'Näin tavoitat meidät', ct_name:'Nimi', ct_email_label:'Sähköposti', ct_interest:'Olen kiinnostunut', ct_opt1:'Tutustumistunti', ct_opt2:'Kuukausi / Vuosi jäsenyys', ct_opt3:'Kahvilakäynti', ct_opt4:'Muu kysymys',
+        ct_msg:'Viesti', ct_placeholder:'Kerro, mitä etsit...', ct_submit:'Lähetä viesti', ct_note:'Fit & Sip Studio on opiskelijoiden kurssiprojekti (Haaga-Helia). Sivusto on staattinen — vain HTML, CSS ja JavaScript, ei palvelinta, tietokantaa eikä lomaketta. Osoite, hinnat ja yhteystiedot ovat tehtävää varten keksittyjä esimerkkejä.',
+        ct_static_lead:'Tämä sivusto on staattinen kurssiprojekti, tehty vain HTML:llä, CSS:llä ja JavaScriptillä. Taustalla ei ole palvelinta eikä tietokantaa, joten lomake ei voisi oikeasti lähettää mitään — siksi tällä sivulla ei ole lomaketta.',
+        ct_static_how:'Lähetä sen sijaan sähköpostia: kerro, mikä tunti tai valmentaja kiinnostaa, minä päivinä sinulle sopii ja oletko uusi harjoittelija. Studio vastaa yhden arkipäivän kuluessa.',
+        ct_static_mail:'Lähetä sähköpostia',
+        ct_call:'Soita',
+        ct_static_privacy:'Täällä ei kerätä mitään: ei lomaketietoja, ei evästeitä, ei seurantaa. Vain kielivalinta tallennetaan, ja sekin omaan selaimeesi.',
         d_ingredients:'Ainesosat', d_allergens:'Allergeenit', d_back:'Takaisin menuun',
         nutri_protein:'Proteiini', nutri_carbs:'Hiilarit', nutri_fat:'Rasva', nutri_transfat:'Transrasva', nutri_caf:'Kofeiini', nutri_serving:'/ annos',
         footer_hours:'Aukiolo ma–pe 06:30–21:00, la–su 09:00–17:00', toast_sent:'Pyyntö vastaanotettu (prototyyppi)',
         skip_to_main:'Siirry pääsisältöön',
         exit_nav:'Poistu', nav_exit:'Poistu sivustolta', exit_title:'Poistutaanko sivustolta?',
-        exit_sub:'Lähettämättömät lomaketiedot poistuvat, kun poistut. Kielivalinta säilyy.',
+        exit_sub:'Mitään ei tallenneta, kun poistut: sivusto muistaa vain kielivalintasi tässä selaimessa.',
         exit_stay:'Jää sivulle', exit_go:'Kyllä, poistu',
         exit_screen_title:'Olet poistunut sivustolta',
         exit_screen_sub:'Kiitos vierailusta Fit & Sip Studiossa. Ikkunan voi nyt sulkea turvallisesti.',
@@ -1392,7 +1327,7 @@
         val4:'最初の数週間を超えて続く、無理のない習慣。',
         ct_eyebrow:'お問い合わせ',
         ct_title:'ご連絡ください',
-        ct_sub:'クラス、カフェ、メンバーシップについてのご質問は、メッセージをお送りください。スタジオチームが返信します。',
+        ct_sub:'クラス、カフェ、会員についてのご質問は？ スタジオへの連絡方法はこちらです。',
         ct_clear:'クリア',
         ct_clear_title:'この欄をクリアしますか？',
         ct_clear_body:'「{f}」欄に入力した内容を削除します。元に戻せません。',
@@ -1409,7 +1344,7 @@
         ct_phone:'電話',
         ct_email:'メール',
         ct_hours:'営業時間',
-        ct_send:'メッセージを送る',
+        ct_send:'連絡方法',
         ct_name:'お名前',
         ct_email_label:'メールアドレス',
         ct_opt1:'初回体験クラス',
@@ -1419,7 +1354,12 @@
         ct_interest:'ご興味のある内容', ct_placeholder:'ご希望をお聞かせください…',
         ct_msg:'メッセージ',
         ct_submit:'メッセージを送信',
-        ct_note:'送信するとリクエストはスタジオのデータベースに直接保存され、コーチが当日中に確認します。1営業日以内にメールで返信します。下で状況を確認できます。',
+        ct_note:'Fit & Sip Studio は Haaga-Helia の学生課題プロジェクトです。サーバー・データベース・フォームのない静的サイト（HTML・CSS・JavaScript）で、住所・価格・連絡先は課題用の架空の例です。',
+        ct_static_lead:'このサイトは HTML・CSS・JavaScript だけで作った静的な学生プロジェクトです。サーバーもデータベースもないため、送信できるフォームは作れません。そのため、このページにはあえてフォームを置いていません。',
+        ct_static_how:'代わりにメールでご連絡ください。ご希望のクラスやコーチ、通いやすい曜日、運動経験の有無をお知らせいただければ、1営業日以内に返信します。',
+        ct_static_mail:'メールを送る',
+        ct_call:'電話',
+        ct_static_privacy:'このサイトでは何も収集しません。フォームのデータ、Cookie、トラッキングはありません。言語の設定だけがご利用のブラウザに保存されます。',
         d_ingredients:'材料',
         d_allergens:'アレルゲン',
         d_back:'メニューに戻る',
@@ -1435,7 +1375,7 @@
         exit_nav:'終了',
         nav_exit:'サイトを終了',
         exit_title:'Fit & Sip Studio を離れますか？',
-        exit_sub:'送信していない入力内容は、離れると失われます。言語設定は保持されます。',
+        exit_sub:'退出しても何も保存されません。このブラウザには言語の設定だけが残ります。',
         exit_stay:'サイトに残る',
         exit_go:'終了する',
         exit_screen_title:'サイトを終了しました',
@@ -2202,12 +2142,6 @@
       history.replaceState(null, '', '#view-classes');
       showView('classes', true);
     });
-    document.getElementById('cd-book').addEventListener('click', function(){
-      var list = currentClassFrom === 'pt' ? PTCLASSES : CLASSES;
-      var c = list[currentClassIndex];
-      var msg = document.getElementById('message');
-      if(c && msg){ msg.value = (c.name[currentLang] || c.name.en); }
-    });
     document.getElementById('detail-back').addEventListener('click', function(e){
       e.preventDefault();
       history.replaceState(null, '', '#view-classes');
@@ -2224,64 +2158,6 @@
       showView('classes', true);
     });
 
-    /* ---------- per-field clear, with a second confirmation ---------- */
-    var clearModal = document.getElementById('clearModal');
-    var clearBody = document.getElementById('clearBody');
-    var clearYes = document.getElementById('clearYes');
-    var clearCancel = document.getElementById('clearCancel');
-    var clearTarget = null, clearReturn = null;
-
-    function fieldLabel(field){
-      var f = document.getElementById('contactForm');
-      var lab = f ? f.querySelector('label[for="' + field.id + '"]') : null;
-      return lab ? lab.textContent.trim() : field.id;
-    }
-    function formHasContent(){
-      var f = document.getElementById('contactForm');
-      if(!f) return false;
-      var has = false;
-      ['name','email','phone','message'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el && (el.value || '').trim()){ has = true; }
-      });
-      var sel = document.getElementById('interest');
-      if(sel && sel.selectedIndex > 0){ has = true; }
-      return has;
-    }
-    function closeClear(refocus){
-      clearModal.classList.add('hidden');
-      clearTarget = null;
-      if(refocus && clearReturn && clearReturn.focus){ clearReturn.focus(); }
-      clearReturn = null;
-    }
-    document.querySelectorAll('.field-clear').forEach(function(b){
-      b.addEventListener('click', function(){
-        var field = document.getElementById(b.getAttribute('data-clear'));
-        if(!field) return;
-        var has = field.tagName === 'SELECT' ? field.selectedIndex > 0 : !!(field.value || '').trim();
-        if(!has){ showToast(T('ct_clear_empty')); field.focus(); return; }
-        clearTarget = field; clearReturn = b;
-        var key = field.tagName === 'SELECT' ? 'ct_clear_body_sel' : 'ct_clear_body';
-        clearBody.textContent = T(key).replace('{f}', fieldLabel(field));
-        clearModal.classList.remove('hidden');
-        clearYes.focus();
-      });
-    });
-    clearCancel.addEventListener('click', function(){ closeClear(true); });
-    clearModal.addEventListener('click', function(e){ if(e.target === clearModal){ closeClear(true); } });
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && !clearModal.classList.contains('hidden')){ closeClear(true); }
-    });
-    clearYes.addEventListener('click', function(){
-      if(!clearTarget){ closeClear(false); return; }
-      var field = clearTarget, lab = fieldLabel(field);
-      if(field.tagName === 'SELECT'){ field.selectedIndex = 0; } else { field.value = ''; }
-      closeClear(false);
-      showToast(T('ct_clear_done').replace('{f}', lab));
-      var f = document.getElementById('contactForm');
-      if(f && !formHasContent()){ f.dataset.dirty = '0'; }
-    });
-
     /* ---------- language apply ---------- */
     function applyLang(lang){
       var keepY = window.scrollY || 0;
@@ -2294,8 +2170,6 @@
       document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
         el.setAttribute('placeholder', T(el.getAttribute('data-i18n-placeholder')));
       });
-      if(fieldErrKeys.name){ setFieldError('name', fieldErrKeys.name); }
-      if(fieldErrKeys.email){ setFieldError('email', fieldErrKeys.email); }
       renderClasses();
       renderPT();
       renderTabs();
@@ -2329,144 +2203,6 @@
     document.querySelectorAll('#langSwitch button').forEach(function(b){
       b.addEventListener('click', function(){ chooseLang(b.getAttribute('data-lang')); });
     });
-
-    var fieldErrKeys = {name:'', email:''};
-    function setFieldError(id, key){
-      var input = document.getElementById(id);
-      var box = document.getElementById('err-' + id);
-      fieldErrKeys[id] = key || '';
-      var msg = key ? T(key) : '';
-      if(input){
-        if(msg){ input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'err-' + id); }
-        else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
-      }
-      if(box){
-        box.textContent = msg;
-        box.classList.toggle('hidden', !msg);
-      }
-    }
-    ['name','email'].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el){ el.addEventListener('input', function(){ if(fieldErrKeys[id]){ setFieldError(id, ''); } }); }
-    });
-
-    var form = document.getElementById('contactForm');
-    if(form){
-      form.addEventListener('submit', function(e){
-        e.preventDefault();
-        var name = document.getElementById('name').value.trim();
-        var email = document.getElementById('email').value.trim();
-        var phone = document.getElementById('phone').value.trim();
-        var sel = document.getElementById('interest');
-        var interest = sel.options[sel.selectedIndex].text;
-        var message = document.getElementById('message').value.trim();
-        var sendBtn = form.querySelector('button[type="submit"], .btn-primary');
-
-        var nameKey = name ? '' : 'err_name';
-        var emailKey = email ? (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'err_email_fmt') : 'err_email_empty';
-        setFieldError('name', nameKey);
-        setFieldError('email', emailKey);
-        if(nameKey || emailKey){ document.getElementById(nameKey ? 'name' : 'email').focus(); return; }
-
-        var body = [
-          'Name: ' + name,
-          'Phone: ' + phone,
-          'Email: ' + email,
-          'Interest: ' + interest,
-          'Message: ' + (message || '-')
-        ].join('\r\n');
-
-        function fallback(){
-          var subject = 'Booking request — ' + interest;
-          var mailto = 'mailto:lieeoe_zzhzz@163.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          window.location.href = mailto;
-          showToast(T('mail_toast'));
-        }
-
-        if(!SB_URL || !SB_KEY){ fallback(); return; }
-
-        if(sendBtn){ sendBtn.disabled = true; }
-        fetch(SB_URL + '/rest/v1/rpc/fn_lead', {
-          method: 'POST',
-          headers: {
-            'apikey': SB_KEY,
-            'Authorization': 'Bearer ' + SB_KEY,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            p_name: name,
-            p_email: email,
-            p_phone: phone,
-            p_topic: interest,
-            p_note: message
-          })
-        }).then(function(r){
-          return r.text().then(function(txt){
-            if(r.ok){
-              if(sendBtn){ sendBtn.disabled = false; }
-              form.reset();
-              form.dataset.dirty = '0';
-              showToast(T('mail_sent'));
-              return;
-            }
-            console.warn('lead failed', r.status, txt);
-            if(sendBtn){ sendBtn.disabled = false; }
-            fallback();
-          });
-        }).catch(function(err){
-          if(sendBtn){ sendBtn.disabled = false; }
-          console.warn('lead failed', err);
-          fallback();
-        });
-      });
-    }
-
-    /* ---------- leave guard ----------
-       Once someone starts filling the form, closing the tab or leaving the page
-       makes the browser ask first, so a half-written message is not lost. */
-    if(form){
-      form.dataset.dirty = '0';
-      form.addEventListener('input', function(){ form.dataset.dirty = '1'; });
-      form.addEventListener('change', function(){ form.dataset.dirty = '1'; });
-      window.addEventListener('beforeunload', function(e){
-        if(form.dataset.dirty !== '1') return;
-        e.preventDefault();
-        e.returnValue = '';
-        return '';
-      });
-    }
-
-    /* ---------- status lookup ---------- */
-    var checkBtn = document.getElementById('checkBtn'), checkOut = document.getElementById('checkOut');
-    if(checkBtn){
-      checkBtn.addEventListener('click', function(){
-        var em = document.getElementById('checkEmail').value.trim();
-        if(!em){ checkOut.style.color = 'var(--orange-deep)'; checkOut.textContent = T('st_none'); return; }
-        checkOut.style.color = 'var(--muted)'; checkOut.textContent = '…';
-        fetch(SB_URL + '/rest/v1/rpc/fn_lead_status', {
-          method: 'POST',
-          headers: {
-            'apikey': SB_KEY,
-            'Authorization': 'Bearer ' + SB_KEY,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ p_email: em })
-        }).then(function(r){
-          return r.text().then(function(txt){
-            if(!r.ok){ checkOut.style.color = 'var(--orange-deep)'; checkOut.textContent = T('st_none'); return; }
-            var j = {};
-            try { j = JSON.parse(txt) || {}; } catch(e) {}
-            var s = j.status;
-            if(s === 'accepted'){ checkOut.style.color = 'var(--green)'; checkOut.textContent = T('st_ok'); }
-            else if(s === 'declined'){ checkOut.style.color = 'var(--orange-deep)'; checkOut.textContent = T('st_no'); }
-            else if(s === 'new'){ checkOut.style.color = 'var(--green)'; checkOut.textContent = T('st_new'); }
-            else { checkOut.style.color = 'var(--orange-deep)'; checkOut.textContent = T('st_none'); }
-          });
-        }).catch(function(){
-          checkOut.style.color = 'var(--orange-deep)'; checkOut.textContent = T('st_none');
-        });
-      });
-    }
 
     /* ---------- exit website confirmation ---------- */
     var exitModal = document.getElementById('exitModal');
