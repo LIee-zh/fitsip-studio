@@ -1,44 +1,35 @@
 @charset "utf-8";
 
-/* ==========================================================================
-   Fit & Sip Studio — 样式表
-   纯 CSS 实现的多语言、菜单筛选、手风琴与表单校验，页面不加载任何脚本。
-   组织方式：① 设计变量 ② 基础 ③ 布局与顶栏 ④ 首屏与区块 ⑤ 组件
-             ⑥ 表单 ⑦ 页脚 ⑧ 状态（语言/筛选/校验） ⑨ 响应式
-   ========================================================================== */
+/* Fit & Sip Studio 样式表
+   页面只有 HTML 和 CSS，没有 JavaScript。语言切换、菜单筛选、手机菜单
+   和表单提示都用选择器完成。 */
 
-/* --------------------------------------------------------------------------
-   1. 设计变量
-   颜色都标注了与背景的对比度实测值，普通文字按 WCAG AA 要求不低于 4.5:1。
-   改品牌色只需改 --green 与 --navy 两行，全站按钮、标签、链接同步生效。
-   -------------------------------------------------------------------------- */
+/* 1. 颜色和尺寸 */
 :root {
-  --navy: #0F4C81;          /* 主色，白字对比度 8.9:1 */
-  --navy-dark: #0B3A63;     /* 悬停态 */
-  --green: #17804F;         /* 行动色，白字对比度 4.96:1；原 #27AE60 仅 2.9:1，不达标 */
-  --green-dark: #116039;    /* 标签深字，配浅底 5.7:1 */
-  --green-soft: #E7F3EC;    /* 标签底色 */
-  --amber: #B26A00;         /* 焦点描边与强调，白底 4.6:1 */
-  --ink: #16202B;           /* 标题 */
-  --text: #41505F;          /* 正文，白底 8.4:1 */
-  --text-soft: #5A6B7B;     /* 辅助文字，白底 5.45:1 */
+  --navy: #0F4C81;          /* 主色 */
+  --navy-dark: #0B3A63;     /* 深一点的主色 */
+  --green: #17804F;         /* 绿色，按钮和标签用 */
+  --green-dark: #116039;    /* 深绿文字 */
+  --green-soft: #E7F3EC;    /* 浅绿底色 */
+  --amber: #B26A00;         /* 焦点描边颜色 */
+  --ink: #16202B;           /* 标题颜色 */
+  --text: #41505F;          /* 正文颜色 */
+  --text-soft: #5A6B7B;     /* 次要文字颜色 */
   --line: #DCE3EA;          /* 分隔线 */
   --bg: #F7F9FC;            /* 页面底色 */
   --bg-alt: #EEF3F8;        /* 交替区块底色 */
   --white: #FFFFFF;
 
-  --radius-s: 8px;          /* 小圆角：标签、输入框 */
-  --radius-m: 16px;         /* 大圆角：卡片、面板 */
-  --radius-pill: 999px;     /* 胶囊：按钮、筛选片 */
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-pill: 999px;
 
   --wrap: 1180px;           /* 版心宽度 */
-  --header-h: 68px;         /* 顶栏高度，锚点滚动位移靠它补偿 */
-  --space: clamp(40px, 7vw, 84px);  /* 区块上下留白，随视口伸缩 */
+  --header-h: 68px;
+  --space: clamp(40px, 7vw, 84px);
 }
 
-/* --------------------------------------------------------------------------
-   2. 基础
-   -------------------------------------------------------------------------- */
+/* 2. 基础样式 */
 *,
 *::before,
 *::after {
@@ -46,7 +37,7 @@
 }
 
 html {
-  /* 锚点跳转时给固定顶栏留位置，否则区块标题会被顶栏压住 */
+
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
 }
@@ -59,7 +50,7 @@ body {
                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 17px;
   line-height: 1.7;
-  /* 芬兰语的词更长，允许在单词内断行，窄屏才不会横向溢出 */
+
   overflow-wrap: break-word;
 }
 
@@ -87,14 +78,12 @@ img {
   display: block;
 }
 
-/* 焦点统一用 focus-visible：鼠标点击不出现描边，键盘操作一定出现 */
-:focus-visible {
+:focus {
   outline: 3px solid var(--amber);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* 仅供读屏的文本：视觉隐藏但保留在无障碍树内 */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -107,7 +96,6 @@ img {
   border: 0;
 }
 
-/* 跳过导航：平时停在视口外，键盘 Tab 到时滑入，是第一处可聚焦元素 */
 .skip-link {
   position: absolute;
   top: -80px;
@@ -126,9 +114,7 @@ img {
   top: 12px;
 }
 
-/* --------------------------------------------------------------------------
-   3. 布局与顶栏
-   -------------------------------------------------------------------------- */
+/* 3. 顶栏和导航 */
 .wrap {
   width: 100%;
   max-width: var(--wrap);
@@ -205,14 +191,12 @@ img {
   border-bottom: 2px solid transparent;
 }
 
-/* 没有脚本监听滚动，当前位置只能靠悬停与键盘焦点提示 */
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus {
   color: var(--navy);
   border-bottom-color: var(--navy);
 }
 
-/* 语言：三个单选框配 label，选中态由 :has() 决定 */
 .langs {
   display: flex;
   gap: 4px;
@@ -242,9 +226,6 @@ img {
   color: var(--navy);
 }
 
-/* 汉堡按钮：桌面端不显示，小屏出现 */
-/* 桌面端导航常显，汉堡 checkbox 用 display:none 移出 Tab 顺序，
-   否则会出现一个看不见却能聚焦的停靠点 */
 .nav-toggle {
   display: none;
 }
@@ -288,7 +269,6 @@ img {
   top: 6px;
 }
 
-/* 展开时三条线收成叉：上下两条移到中线并旋转，中间那条淡出 */
 .nav-toggle:checked + .nav-btn .nav-lines {
   background: transparent;
 }
@@ -301,14 +281,12 @@ img {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-.nav-toggle:focus-visible + .nav-btn {
+.nav-toggle:focus + .nav-btn {
   outline: 3px solid var(--amber);
   outline-offset: 3px;
 }
 
-/* --------------------------------------------------------------------------
-   4. 首屏
-   -------------------------------------------------------------------------- */
+/* 4. 首屏 */
 .hero {
   position: relative;
   display: grid;
@@ -355,7 +333,7 @@ img {
   margin-top: 26px;
 }
 
-/* 首屏图片铺满整块并压低不透明度：深蓝底保证白字对比度，图片只做氛围 */
+/* 首屏大图 */
 .hero-img {
   position: absolute;
   inset: 0;
@@ -366,9 +344,7 @@ img {
   z-index: 0;
 }
 
-/* --------------------------------------------------------------------------
-   5. 关于与数据
-   -------------------------------------------------------------------------- */
+/* 5. 关于和数据 */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -403,9 +379,7 @@ img {
   color: var(--text-soft);
 }
 
-/* --------------------------------------------------------------------------
-   6. 课程卡片
-   -------------------------------------------------------------------------- */
+/* 6. 课程卡片 */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -422,7 +396,6 @@ img {
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* 悬停只上浮 2px：位移过大在密集网格里容易让人误判边界 */
 .card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(15, 76, 129, 0.10);
@@ -444,15 +417,12 @@ img {
   flex: 1;
 }
 
-/* 卡片按钮统一贴底：margin-top:auto 把按钮顶下去，描述行数不同也不会错位 */
 .card .btn {
   margin-top: auto;
   align-self: flex-start;
 }
 
-/* --------------------------------------------------------------------------
-   7. 按钮
-   -------------------------------------------------------------------------- */
+/* 7. 按钮 */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -487,7 +457,6 @@ img {
   color: var(--white);
 }
 
-/* 首屏的描边按钮压在深蓝底上，需要反色 */
 .hero .btn-ghost {
   color: var(--white);
   border-color: rgba(255, 255, 255, 0.7);
@@ -500,10 +469,7 @@ img {
 
 .btn-block { width: 100%; }
 
-/* --------------------------------------------------------------------------
-   8. 菜单与筛选
-   三个单选框是筛选状态的唯一来源，:checked ~ 规则负责显隐。
-   -------------------------------------------------------------------------- */
+/* 8. 菜单和筛选 */
 .cat-input {
   position: absolute;
   opacity: 0;
@@ -512,6 +478,7 @@ img {
   pointer-events: none;
 }
 
+/* 筛选按钮 */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -579,9 +546,7 @@ img {
   color: var(--navy);
 }
 
-/* --------------------------------------------------------------------------
-   9. 会员
-   -------------------------------------------------------------------------- */
+/* 9. 会员 */
 .plan-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -598,7 +563,6 @@ img {
   padding: 26px;
 }
 
-/* 推荐档用绿色顶边与描边区分，不放大卡片，三档高度才齐 */
 .plan-featured {
   border-color: var(--green);
   box-shadow: inset 0 4px 0 var(--green);
@@ -629,8 +593,7 @@ img {
   margin-top: auto;
 }
 
-/* 会员权益对比表：窄屏由外层容器横向滚动，表格本身保持最小宽度，
-   避免单元格里的文字被压成竖排 */
+/* 会员对比表，窄屏可以横向滚动 */
 .table-wrap {
   margin-top: 28px;
   overflow-x: auto;
@@ -665,7 +628,6 @@ img {
   text-align: left;
 }
 
-/* 首列是行标题，用深一点的底色与正文区分 */
 .plan-table tbody th {
   font-weight: 600;
   color: var(--ink);
@@ -685,9 +647,7 @@ img {
   border-bottom: 0;
 }
 
-/* --------------------------------------------------------------------------
-   10. 常见问题（details 手风琴）
-   -------------------------------------------------------------------------- */
+/* 10. 常见问题 */
 .qa {
   background: var(--white);
   border: 1px solid var(--line);
@@ -707,7 +667,6 @@ img {
   gap: 16px;
 }
 
-/* 去掉 Safari 默认三角标记，改用 ::after 画一个可旋转的加号 */
 .qa summary::-webkit-details-marker { display: none; }
 
 .qa summary::after {
@@ -727,9 +686,7 @@ img {
   color: var(--text-soft);
 }
 
-/* --------------------------------------------------------------------------
-   11. 到店信息与表单
-   -------------------------------------------------------------------------- */
+/* 11. 到店信息和表单 */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -784,7 +741,6 @@ img {
   color: var(--ink);
 }
 
-/* 输入框与下拉合并声明：内边距、圆角、边框只维护一处 */
 input[type="text"],
 input[type="email"],
 input[type="date"],
@@ -800,31 +756,11 @@ select {
   font-size: 16px;
 }
 
-input:focus-visible,
-select:focus-visible {
+input:focus,
+select:focus {
   border-color: var(--navy);
   outline: 3px solid var(--amber);
   outline-offset: 1px;
-}
-
-/* 错误提示默认不占位，只在字段真正出错后出现，页面一打开不会满屏红字 */
-.field-err {
-  display: none;
-  font-size: 13px;
-  color: #A3231B;
-  margin: 0;
-}
-
-/* :user-invalid 只在用户交互过之后命中，比 :invalid 更可控 */
-.field:has(input:user-invalid) .field-err,
-.field:has(select:user-invalid) .field-err {
-  display: block;
-}
-
-.field:has(input:user-invalid) input,
-.field:has(select:user-invalid) select {
-  border-color: #A3231B;
-  background: #FDF4F3;
 }
 
 .form-note {
@@ -833,7 +769,6 @@ select:focus-visible {
   margin: 0;
 }
 
-/* 成功提示平时不占位；表单提交到 #sent 后由 :target 显示 */
 .form-ok {
   display: none;
   margin: 0 0 18px;
@@ -848,9 +783,7 @@ select:focus-visible {
   display: block;
 }
 
-/* --------------------------------------------------------------------------
-   12. 页脚
-   -------------------------------------------------------------------------- */
+/* 12. 页脚 */
 .site-footer {
   background: var(--white);
   border-top: 1px solid var(--line);
@@ -868,37 +801,19 @@ select:focus-visible {
 
 .footer-note { margin: 0; }
 
-/* ==========================================================================
-   13. 语言切换
-   基础规则先给英文，浏览器不支持 :has() 时页面仍能读；
-   支持 :has() 时，被选中的语言覆盖基础规则。
-   display 用 inline 而不用 initial：这些 span 都在标题、段落、按钮内部，
-   必须保持行内特性，块级间距由外层元素负责。
-   ========================================================================== */
-[data-l] { display: none; }
-[data-l="en"] { display: inline; }
+.en,
+.zh { display: inline; }
 
-body:has(#lang-zh:checked) [data-l]:not([data-l="zh"]) { display: none; }
-body:has(#lang-zh:checked) [data-l="zh"] { display: inline; }
+#lang-en:checked ~ .page .zh,
+#lang-zh:checked ~ .page .en { display: none; }
 
-body:has(#lang-fi:checked) [data-l]:not([data-l="fi"]) { display: none; }
-body:has(#lang-fi:checked) [data-l="fi"] { display: inline; }
-
-body:has(#lang-en:checked) [data-l]:not([data-l="en"]) { display: none; }
-body:has(#lang-en:checked) [data-l="en"] { display: inline; }
-
-/* 当前语言的胶囊高亮 */
-body:has(#lang-en:checked) label[for="lang-en"],
-body:has(#lang-zh:checked) label[for="lang-zh"],
-body:has(#lang-fi:checked) label[for="lang-fi"] {
+#lang-en:checked ~ .page label[for="lang-en"],
+#lang-zh:checked ~ .page label[for="lang-zh"] {
   background: var(--navy);
   color: var(--white);
 }
 
-/* ==========================================================================
-   14. 菜单筛选
-   #cat-*:checked 与 .menu-grid 是兄弟关系，用 ~ 直接分发规则。
-   ========================================================================== */
+/* 14. 菜单筛选 */
 #cat-all:checked ~ .chips label[for="cat-all"],
 #cat-drink:checked ~ .chips label[for="cat-drink"],
 #cat-food:checked ~ .chips label[for="cat-food"] {
@@ -907,31 +822,26 @@ body:has(#lang-fi:checked) label[for="lang-fi"] {
   color: var(--white);
 }
 
-#cat-drink:checked ~ .menu-grid .menu-item:not([data-cat="drink"]) { display: none; }
-#cat-food:checked ~ .menu-grid .menu-item:not([data-cat="food"]) { display: none; }
+#cat-drink:checked ~ .menu-grid .menu-item:not(.drink) { display: none; }
+#cat-food:checked ~ .menu-grid .menu-item:not(.food) { display: none; }
 
-/* 单选框本身不可见，键盘聚焦时把焦点框画到整组 label 上，
-   让用户知道现在停留在语言或筛选控件里 */
-.lang-input:focus-visible ~ .langs,
-.cat-input:focus-visible ~ .chips {
+.lang-input:focus ~ .page .langs,
+.cat-input:focus ~ .chips {
   outline: 3px solid var(--amber);
   outline-offset: 3px;
   border-radius: var(--radius-pill);
 }
 
-/* ==========================================================================
-   15. 响应式
-   断点：1180 版心收窄 → 900 导航换汉堡 → 720 卡片单列 → 520 最窄
-   ========================================================================== */
+/* 15. 响应式 */
 @media (max-width: 1180px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* 平板：导航换成汉堡菜单 */
 @media (max-width: 900px) {
   .nav-btn { display: block; }
 
-  /* 小屏才把汉堡 checkbox 放回文档流并隐藏本体 */
   .nav-toggle {
     display: block;
     position: absolute;
@@ -941,7 +851,6 @@ body:has(#lang-fi:checked) label[for="lang-fi"] {
     pointer-events: none;
   }
 
-  /* 未勾选时导航整体收起，勾选后展开为竖排列表 */
   .site-nav {
     position: absolute;
     top: var(--header-h);
@@ -974,6 +883,7 @@ body:has(#lang-fi:checked) label[for="lang-fi"] {
   .hero h1 { max-width: none; }
 }
 
+/* 手机 */
 @media (max-width: 720px) {
   body { font-size: 16px; }
 
@@ -982,10 +892,10 @@ body:has(#lang-fi:checked) label[for="lang-fi"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* 窄屏两个按钮改上下排：并排时第二枚会被版心挤到边缘 */
   .hero-actions .btn { flex: 1 1 100%; }
 }
 
+/* 小屏手机 */
 @media (max-width: 520px) {
   .menu-grid { grid-template-columns: minmax(0, 1fr); }
 
@@ -994,29 +904,4 @@ body:has(#lang-fi:checked) label[for="lang-fi"] {
   .brand-tag { display: none; }
 
   .langs { border-left: 0; padding-left: 0; }
-}
-
-/* 尊重系统的减少动效设置：关掉过渡与位移，避免前庭不适 */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-
-  .card:hover { transform: none; }
-}
-
-/* 打印：去掉底色与交互元素，只留内容 */
-@media print {
-  .site-header,
-  .hero-actions,
-  .btn,
-  .chips { display: none; }
-
-  body { background: #fff; color: #000; }
-
-  .section { padding: 16px 0; }
 }
