@@ -684,7 +684,7 @@ img {
   color: var(--text-soft);
 }
 
-/* 11. 到店信息和表单 */
+/* 11. 到店信息和预约卡片 */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -710,14 +710,14 @@ img {
   color: var(--ink);
 }
 
-.form-card {
+.booking-card {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-m);
   padding: 26px;
 }
 
-.form-lead {
+.booking-lead {
   font-size: 15px;
   color: var(--text-soft);
   margin-bottom: 18px;
@@ -755,7 +755,7 @@ img {
   margin-bottom: 16px;
 }
 
-.form-note {
+.booking-note {
   font-size: 13px;
   color: var(--text-soft);
   margin: 0;
@@ -791,7 +791,7 @@ img {
   color: var(--white);
 }
 
-/* 14. 菜单筛选 */
+/* 13. 菜单筛选 */
 #cat-all:checked ~ .chips label[for="cat-all"],
 #cat-drink:checked ~ .chips label[for="cat-drink"],
 #cat-food:checked ~ .chips label[for="cat-food"] {
@@ -810,7 +810,7 @@ img {
   border-radius: var(--radius-pill);
 }
 
-/* 15. 响应式 */
+/* 14. 响应式 */
 @media (max-width: 1180px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
