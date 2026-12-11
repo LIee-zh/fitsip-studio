@@ -467,38 +467,16 @@ img {
   color: var(--navy);
 }
 
-/* 8. 菜单和筛选 */
-.cat-input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
+/* 8. 菜单和卡片 */
+.menu-group {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin: 30px 0 12px;
 }
 
-/* 筛选按钮 */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.chip {
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  color: var(--text);
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.chip:hover {
-  border-color: var(--navy);
-  color: var(--navy);
-}
+.menu-group:first-of-type { margin-top: 6px; }
 
 .menu-grid {
   list-style: none;
@@ -791,20 +769,8 @@ img {
   color: var(--white);
 }
 
-/* 13. 菜单筛选 */
-#cat-all:checked ~ .chips label[for="cat-all"],
-#cat-drink:checked ~ .chips label[for="cat-drink"],
-#cat-food:checked ~ .chips label[for="cat-food"] {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-}
-
-#cat-drink:checked ~ .menu-grid .menu-item:not(.drink) { display: none; }
-#cat-food:checked ~ .menu-grid .menu-item:not(.food) { display: none; }
-
-.lang-input:focus ~ .page .langs,
-.cat-input:focus ~ .chips {
+/* 13. 语言切换的焦点环 */
+.lang-input:focus ~ .page .langs {
   outline: 3px solid var(--amber);
   outline-offset: 3px;
   border-radius: var(--radius-pill);

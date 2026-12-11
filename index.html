@@ -2,7 +2,7 @@
 <!--
   Fit & Sip Studio
   课程项目：只用 HTML 和 CSS，没有 JavaScript。
-  语言切换、手机菜单和菜单筛选都用单选框加 details 完成。
+  语言切换和手机菜单用单选框完成，菜单只按小标题分组，没有筛选、没有表单。
   本页没有表单：能真正送出数据的表单需要服务器，预约走邮件和电话。
 -->
 <html lang="en">
@@ -133,51 +133,46 @@
         <h2 id="menu-title"><span class="en">Menu</span><span class="zh" lang="zh-CN">菜单</span></h2>
         <p class="section-lead"><span class="en">Made at the bar, priced for students.</span><span class="zh" lang="zh-CN">吧台现做，学生价。</span></p>
 
-        <!-- 菜单筛选：也是三个单选框 -->
-        <input type="radio" name="cat" id="cat-all" class="cat-input" checked>
-        <input type="radio" name="cat" id="cat-drink" class="cat-input">
-        <input type="radio" name="cat" id="cat-food" class="cat-input">
-
-        <div class="chips">
-          <label for="cat-all" class="chip"><span class="en">All</span><span class="zh" lang="zh-CN">全部</span></label>
-          <label for="cat-drink" class="chip"><span class="en">Drinks</span><span class="zh" lang="zh-CN">饮品</span></label>
-          <label for="cat-food" class="chip"><span class="en">Food</span><span class="zh" lang="zh-CN">食品</span></label>
-        </div>
-
-        <ul class="menu-grid">
-          <li class="menu-item drink">
+        <!-- 菜单按类别分成两组，各有一个小标题：这里没有筛选按钮 -->
+        <h3 class="menu-group" id="menu-drinks"><span class="en">Drinks</span><span class="zh" lang="zh-CN">饮品</span></h3>
+        <ul class="menu-grid" aria-labelledby="menu-drinks">
+          <li class="menu-item">
             <span class="item-tag"><span class="en">32 g protein</span><span class="zh" lang="zh-CN">32 克蛋白</span></span>
-            <h3 class="item-name"><span class="en">Protein shake</span><span class="zh" lang="zh-CN">蛋白奶昔</span></h3>
+            <h4 class="item-name"><span class="en">Protein shake</span><span class="zh" lang="zh-CN">蛋白奶昔</span></h4>
             <p class="item-desc"><span class="en">Whey, banana, oat milk.</span><span class="zh" lang="zh-CN">乳清蛋白、香蕉、燕麦奶。</span></p>
             <span class="item-price">¥26</span>
           </li>
-          <li class="menu-item drink">
+          <li class="menu-item">
             <span class="item-tag"><span class="en">Low sugar</span><span class="zh" lang="zh-CN">低糖</span></span>
-            <h3 class="item-name"><span class="en">Cold brew</span><span class="zh" lang="zh-CN">冷萃咖啡</span></h3>
+            <h4 class="item-name"><span class="en">Cold brew</span><span class="zh" lang="zh-CN">冷萃咖啡</span></h4>
             <p class="item-desc"><span class="en">Steeped 18 hours, served over ice.</span><span class="zh" lang="zh-CN">慢萃 18 小时，加冰饮用。</span></p>
             <span class="item-price">¥18</span>
           </li>
-          <li class="menu-item drink">
+          <li class="menu-item">
             <span class="item-tag"><span class="en">0 kcal</span><span class="zh" lang="zh-CN">0 千卡</span></span>
-            <h3 class="item-name"><span class="en">Sparkling water</span><span class="zh" lang="zh-CN">气泡水</span></h3>
+            <h4 class="item-name"><span class="en">Sparkling water</span><span class="zh" lang="zh-CN">气泡水</span></h4>
             <p class="item-desc"><span class="en">Lemon or plain, always cold.</span><span class="zh" lang="zh-CN">柠檬或原味，常年冰镇。</span></p>
             <span class="item-price">¥8</span>
           </li>
-          <li class="menu-item food">
+        </ul>
+
+        <h3 class="menu-group" id="menu-food"><span class="en">Food</span><span class="zh" lang="zh-CN">食品</span></h3>
+        <ul class="menu-grid" aria-labelledby="menu-food">
+          <li class="menu-item">
             <span class="item-tag"><span class="en">High protein</span><span class="zh" lang="zh-CN">高蛋白</span></span>
-            <h3 class="item-name"><span class="en">Chicken salad</span><span class="zh" lang="zh-CN">鸡胸沙拉</span></h3>
+            <h4 class="item-name"><span class="en">Chicken salad</span><span class="zh" lang="zh-CN">鸡胸沙拉</span></h4>
             <p class="item-desc"><span class="en">Grilled chicken, greens, yogurt dressing.</span><span class="zh" lang="zh-CN">烤鸡胸、时蔬、酸奶酱。</span></p>
             <span class="item-price">¥38</span>
           </li>
-          <li class="menu-item food">
+          <li class="menu-item">
             <span class="item-tag"><span class="en">Vegetarian</span><span class="zh" lang="zh-CN">素食</span></span>
-            <h3 class="item-name"><span class="en">Avocado toast</span><span class="zh" lang="zh-CN">牛油果吐司</span></h3>
+            <h4 class="item-name"><span class="en">Avocado toast</span><span class="zh" lang="zh-CN">牛油果吐司</span></h4>
             <p class="item-desc"><span class="en">Sourdough, egg, chilli flakes.</span><span class="zh" lang="zh-CN">酸面包、鸡蛋、辣椒碎。</span></p>
             <span class="item-price">¥28</span>
           </li>
-          <li class="menu-item food">
+          <li class="menu-item">
             <span class="item-tag"><span class="en">Post-workout</span><span class="zh" lang="zh-CN">训练后</span></span>
-            <h3 class="item-name"><span class="en">Energy bowl</span><span class="zh" lang="zh-CN">能量碗</span></h3>
+            <h4 class="item-name"><span class="en">Energy bowl</span><span class="zh" lang="zh-CN">能量碗</span></h4>
             <p class="item-desc"><span class="en">Rice, salmon, edamame, sesame.</span><span class="zh" lang="zh-CN">米饭、三文鱼、毛豆、芝麻。</span></p>
             <span class="item-price">¥42</span>
           </li>
@@ -288,7 +283,7 @@
           <h3><span class="en">How to book</span><span class="zh" lang="zh-CN">怎样预约</span></h3>
           <p class="booking-lead"><span class="en">Bookings and questions go by e-mail or phone. There is no form on this page: a form that really sends data needs a server, and this site is plain HTML and CSS.</span><span class="zh" lang="zh-CN">预约和咨询请用邮件或电话。本页没有表单：能真正送出数据的表单需要服务器，而本站只有 HTML 和 CSS。</span></p>
 
-          <h4 class="booking-title"><span class="en">Three lines are enough</span><span class="zh" lang="zh-CN">邮件里写这三点就够</span></h4>
+          <h3 class="booking-title"><span class="en">Three lines are enough</span><span class="zh" lang="zh-CN">邮件里写这三点就够</span></h3>
           <ol class="booking-list">
             <li><span class="en">The class you want</span><span class="zh" lang="zh-CN">你想上的课</span></li>
             <li><span class="en">Two dates and times that suit you</span><span class="zh" lang="zh-CN">两个方便的时间</span></li>
