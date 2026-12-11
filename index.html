@@ -2,7 +2,8 @@
 <!--
   Fit & Sip Studio
   课程项目：只用 HTML 和 CSS，没有 JavaScript。
-  语言切换、手机菜单、菜单筛选和表单提示都用单选框或 details 完成。
+  语言切换、手机菜单和菜单筛选都用单选框加 details 完成。
+  本页没有表单：能真正送出数据的表单需要服务器，预约走邮件和电话。
 -->
 <html lang="en">
 <head>
@@ -254,7 +255,7 @@
         </details>
         <details class="qa">
           <summary><span class="en">How do I book a class?</span><span class="zh">怎么预约课程？</span></summary>
-          <p><span class="en">Use the form on this page. You get a confirmation by email within one day.</span><span class="zh">用本页下方的表单，一天内会收到确认邮件。</span></p>
+          <p><span class="en">Send a short e-mail or call us. You get a confirmation by e-mail within one day.</span><span class="zh">发一封简短的邮件或者打电话，一天内会收到确认邮件。</span></p>
         </details>
         <details class="qa">
           <summary><span class="en">Can I bring a friend?</span><span class="zh">能带朋友来吗？</span></summary>
@@ -283,33 +284,23 @@
           </dl>
         </div>
 
-        <div class="form-card">
-          <h3><span class="en">Book a trial class</span><span class="zh">预约体验课</span></h3>
-          <p class="form-lead"><span class="en">Fill in four fields. We answer within one day, no payment needed.</span><span class="zh">填四项就够。一天内回复，预约不需要付款。</span></p>
+        <div class="form-card booking-card">
+          <h3><span class="en">How to book</span><span class="zh">怎样预约</span></h3>
+          <p class="form-lead"><span class="en">Bookings and questions go by e-mail or phone. There is no form on this page: a form that really sends data needs a server, and this site is plain HTML and CSS.</span><span class="zh">预约和咨询请用邮件或电话。本页没有表单：能真正送出数据的表单需要服务器，而本站只有 HTML 和 CSS。</span></p>
 
-          <p class="form-ok" id="sent" role="status"><span class="en">Booking sent. Check your email for the confirmation.</span><span class="zh">预约已提交，请查收确认邮件。</span></p>
+          <h4 class="booking-title"><span class="en">Three lines are enough</span><span class="zh">邮件里写这三点就够</span></h4>
+          <ol class="booking-list">
+            <li><span class="en">The class you want</span><span class="zh">你想上的课</span></li>
+            <li><span class="en">Two dates and times that suit you</span><span class="zh">两个方便的时间</span></li>
+            <li><span class="en">Your name and a phone number</span><span class="zh">你的姓名和一个电话</span></li>
+          </ol>
 
-          <!-- 提交后跳到 sent，显示成功提示 -->
-          <form class="form" action="#sent" method="get">
-          <div class="field">
-            <label for="bk-name"><span class="en">Name</span><span class="zh">姓名</span></label>
-            <input id="bk-name" name="name" type="text" required autocomplete="name" placeholder="Ziheng Zhou">
+          <div class="booking-actions">
+            <a class="btn btn-primary" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20trial%20class"><span class="en">E-mail the studio</span><span class="zh">发送邮件</span></a>
+            <a class="btn btn-ghost" href="tel:+8615881132511"><span class="en">Call</span><span class="zh">致电</span> +86 158 8113 2511</a>
           </div>
-          <div class="field">
-            <label for="bk-email"><span class="en">Email</span><span class="zh">邮箱</span></label>
-            <input id="bk-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
-          </div>
-          <div class="field">
-            <label for="bk-class"><span class="en">Class</span><span class="zh">课程</span></label>
-            <select id="bk-class" name="class" required><option value="" selected>Choose a class / 请选择课程</option><option value="spin">Spin and sweat / 动感单车</option><option value="mobility">Mobility and stretch / 拉伸放松</option><option value="hiit">HIIT express / 高强度间歇</option></select>
-          </div>
-          <div class="field">
-            <label for="bk-date"><span class="en">Date</span><span class="zh">日期</span></label>
-            <input id="bk-date" name="date" type="date" required>
-          </div>
-            <button class="btn btn-primary btn-block" type="submit"><span class="en">Send booking</span><span class="zh">提交预约</span></button>
-            <p class="form-note"><span class="en">This is a student project. The form does not submit anywhere yet.</span><span class="zh">本站为课程项目，表单暂未接入真实后端。</span></p>
-          </form>
+
+          <p class="form-note"><span class="en">We reply within one working day. The studio is on the ground floor of the college sports hall.</span><span class="zh">一个工作日内回复。工作室在学院体育馆一层。</span></p>
         </div>
       </div>
     </section>

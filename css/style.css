@@ -467,8 +467,6 @@ img {
   color: var(--navy);
 }
 
-.btn-block { width: 100%; }
-
 /* 8. 菜单和筛选 */
 .cat-input {
   position: absolute;
@@ -725,62 +723,42 @@ img {
   margin-bottom: 18px;
 }
 
-.form {
-  display: grid;
-  gap: 16px;
+/* 本页没有表单：预约卡片用三条说明加两个链接（邮件、电话）代替 */
+.booking-title {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin: 0 0 10px;
 }
 
-.field {
-  display: grid;
-  gap: 6px;
-}
-
-.field label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-input[type="text"],
-input[type="email"],
-input[type="date"],
-select {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 14px;
-  border: 1px solid #C9D4DE;
-  border-radius: var(--radius-s);
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
+.booking-list {
+  margin: 0 0 22px;
+  padding-left: 20px;
+  list-style: decimal;
   font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
 }
 
-input:focus,
-select:focus {
-  border-color: var(--navy);
-  outline: 3px solid var(--amber);
-  outline-offset: 1px;
+.booking-list li { margin-bottom: 6px; }
+
+.booking-list li::marker {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .form-note {
   font-size: 13px;
   color: var(--text-soft);
   margin: 0;
-}
-
-.form-ok {
-  display: none;
-  margin: 0 0 18px;
-  padding: 14px 16px;
-  border-radius: var(--radius-s);
-  background: var(--green-soft);
-  color: var(--green-dark);
-  font-weight: 600;
-}
-
-.form-ok:target {
-  display: block;
 }
 
 /* 12. 页脚 */
