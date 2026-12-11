@@ -1,8 +1,8 @@
 @charset "utf-8";
 
 /* Fit & Sip Studio 样式表
-   页面只有 HTML 和 CSS，没有 JavaScript。语言切换、菜单筛选、手机菜单
-   和表单提示都用选择器完成。 */
+   页面只有 HTML 和 CSS，没有 JavaScript。语言切换和手机菜单用单选框加
+   兄弟选择器完成，菜单只按小标题分组，没有筛选、没有表单。 */
 
 /* 1. 颜色和尺寸 */
 :root {
