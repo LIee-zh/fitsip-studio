@@ -16,7 +16,7 @@
    08  Classes & café: cards, chips, collapsible details
    09  Membership: plans and comparison table
    10  About
-   11  Contact: details list and the (non-sending) demo form
+   11  Contact: details list and the booking card (no form on purpose)
    12  Footer
    13  Responsive breakpoints
    14  Print
@@ -379,10 +379,10 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 
 /* ---- 11. contact ----------------------------------------------------- */
 .contact-grid{padding:20px 0 28px;align-items:start;}
-.info,.contact-card,.form-card{
+.info,.contact-card,.form-card,.booking-card{
   background:var(--white);border:1px solid var(--light);border-radius:16px;padding:22px;min-width:0;
 }
-.info h2,.contact-card h2,.form-card h2{font-size:18px;margin-bottom:12px;}
+.info h2,.contact-card h2,.form-card h2,.booking-card h2{font-size:18px;margin-bottom:12px;}
 .info dl{font-size:14px;}
 .info dt{font-weight:700;color:var(--green);margin-top:10px;}
 .info dd{margin:2px 0 0;}
@@ -392,35 +392,19 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
   font-size:13.5px;color:var(--muted);line-height:1.6;
 }
 
-.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 16px;}
-.contact-small{font-size:14px;color:var(--muted);}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 16px;}
+.contact-small{font-size:13.5px;color:var(--muted);line-height:1.55;}
 
-/* demo form: styled like a real form, but it has no action and no submit
-   button (type="button"), so nothing can leave the page */
-.form-card form{display:grid;gap:14px;margin-top:4px;}
-.field{display:grid;gap:6px;}
-.field label{font-size:14px;font-weight:700;color:var(--green);}
-.field .hint{font-size:13px;color:var(--muted);font-weight:400;}
-.field input,.field select,.field textarea{
-  width:100%;font:inherit;font-size:14px;color:var(--ink);
-  background:var(--cream);border:1px solid #C3D2C8;border-radius:10px;
-  padding:11px 12px;min-height:44px;
+/* booking card: this page has no form, so booking is explained in three
+   lines and handled by a mail link and a phone link */
+.booking-lead{font-size:14.5px;color:var(--ink);line-height:1.6;margin:0 0 4px;}
+.booking-steps-title{
+  font-size:13px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+  color:var(--green);margin:18px 0 8px;
 }
-.field textarea{min-height:110px;resize:vertical;}
-.field input::placeholder,.field textarea::placeholder{color:#7A857F;}
-.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
-  outline:3px solid var(--orange);outline-offset:1px;background:var(--white);
-}
-.form-row{display:grid;gap:14px;}
-/* the send button and the plain-HTML reset button sit side by side */
-.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
-.form-submit,.form-reset{justify-self:start;}
-.form-reset{background:var(--white);color:var(--green);border:1px solid #B9CDC1;}
-.form-reset:hover{background:var(--light);border-color:var(--green);}
-.form-note{
-  font-size:13.5px;color:var(--muted);background:var(--cream);
-  border:1px dashed #C3D2C8;border-radius:10px;padding:10px 12px;
-}
+.booking-steps{list-style:decimal;font-size:14.5px;line-height:1.65;margin:0;padding-left:20px;}
+.booking-steps li{margin-bottom:5px;}
+.booking-steps li::marker{color:var(--orange);font-weight:700;}
 
 /* ---- 12. footer ------------------------------------------------------ */
 .site-footer{background:var(--green-deep);color:var(--light);padding:22px 0;font-size:13.5px;}
@@ -440,7 +424,7 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 }
 
 @media (min-width:480px){
-  .form-row{grid-template-columns:1fr 1fr;}
+  .booking-steps{padding-left:22px;}
 }
 
 @media (min-width:680px){
@@ -474,6 +458,6 @@ details summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px
 @media print{
   .site-header,.side-rail,.site-footer,.menu-tabs,.hero-art,.hero-actions,.cta-band,.btn{display:none !important;}
   body{background:#fff;color:#000;}
-  .card,.plan,.compare,.info,.contact-card,.form-card{border:1px solid #999;break-inside:avoid;}
+  .card,.plan,.compare,.info,.contact-card,.booking-card{border:1px solid #999;break-inside:avoid;}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:11px;}
 }

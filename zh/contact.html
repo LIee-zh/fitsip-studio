@@ -77,62 +77,30 @@
               <dt>营业时间</dt>
               <dd>Mon&ndash;Fri 06:30&ndash;21:00<br>Sat&ndash;Sun 09:00&ndash;17:00</dd>
             </dl>
-            <p class="info-note">本站不收集任何数据：表单内容不会被发送或保存，站点也没有 Cookie、没有统计、没有 JavaScript。</p>
+            <p class="info-note">本站不收集任何数据：没有表单、没有 Cookie、没有统计、也没有 JavaScript，页面只是被浏览器显示出来而已。</p>
           </section>
 
-          <section class="form-card" aria-labelledby="form-title">
-            <h2 id="form-title">发送留言</h2>
-            <!-- The form is here for the design, not for sending: it has no
-                 action attribute, the send button is type="button" and the
-                 other one is type="reset", so nothing can leave the page
-                 (this is a static HTML/CSS site). -->
-            <form class="contact-form" aria-describedby="form-note">
-              <div class="form-row">
-                <div class="field">
-                  <label for="f-name">姓名</label>
-                  <input id="f-name" name="name" type="text" autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="f-email">邮箱</label>
-                  <input id="f-email" name="email" type="email" autocomplete="email">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="f-phone">电话 <span class="hint">(可选)</span></label>
-                  <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-                </div>
-                <div class="field">
-                  <label for="f-interest">我感兴趣于</label>
-                  <select id="f-interest" name="interest">
-                <option value="1">首节体验课</option>
-                <option value="2">月度 / 年度会员</option>
-                <option value="3">到店喝咖啡</option>
-                <option value="4">其他问题</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="f-message">留言</label>
-                <textarea id="f-message" name="message" placeholder="请告诉我们您想了解什么……"></textarea>
-              </div>
-              <div class="form-actions">
-                <button class="btn btn-primary form-submit" type="button">发送留言</button>
-                <!-- a reset button is plain HTML: the browser empties every field
-                     by itself, so no script is needed -->
-                <button class="btn btn-outline form-reset" type="reset">清空表单</button>
-              </div>
-              <p class="form-note" id="form-note">此表单仅用于设计演示。本站是纯静态页面（只有 HTML 与 CSS，没有服务器），按钮无法真正发送内容——请改用邮件联系工作室。</p>
-            </form>
+          <!-- No form on this page, by design: a form that really sends data
+               needs a server, and this is a static HTML and CSS site. Booking
+               happens through the two links below instead. -->
+          <section class="booking-card" aria-labelledby="ct-write">
+            <h2 id="ct-write">怎样预约</h2>
+            <p class="booking-lead">预约与咨询请用邮件或电话。本站没有表单：能真正送出数据的表单需要服务器，而整站只是纯 HTML 与 CSS。</p>
+            <h3 class="booking-steps-title">邮件里写这三点就够了</h3>
+            <ol class="booking-steps">
+              <li>你感兴趣的团课或会员方案</li>
+              <li>两个方便的时间（周几 + 时段）</li>
+              <li>你的姓名和一个电话</li>
+            </ol>
             <div class="contact-actions">
-              <a class="btn btn-outline" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry">发送邮件</a>
+              <a class="btn btn-primary" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry">发送邮件</a>
               <a class="btn btn-outline" href="tel:+8615881132511">致电&nbsp;+86 158 8113 2511</a>
             </div>
-            <p class="contact-small">请直接发邮件：说明想上的课程或教练、方便的时间，以及是否第一次训练，工作室会在一个工作日内回复。</p>
+            <p class="contact-small">我们会在一个工作日内回复。工作室在二楼：请自备运动鞋，也可在前台借用。</p>
           </section>
         </div>
 
-        <p class="note">Fit &amp; Sip Studio 是 Haaga-Helia 的学生课程项目。站点只用 HTML 与 CSS 写成：没有服务器、没有数据库、也没有 JavaScript，因此联系页上的表单只是设计演示，无法送出任何内容。地址、价格与联系方式均为作业用的虚构示例。</p>
+        <p class="note">Fit &amp; Sip Studio 是 Haaga-Helia 的学生课程项目。站点只用 HTML 与 CSS 写成：没有服务器、没有数据库、也没有 JavaScript。这也是本站没有联系表单的原因——能真正送出数据的表单需要服务器，所以预约请用邮件或电话。地址、价格与联系方式均为作业用的虚构示例。</p>
       </div>
     </section>
 

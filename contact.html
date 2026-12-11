@@ -77,62 +77,30 @@
               <dt>Opening hours</dt>
               <dd>Mon&ndash;Fri 06:30&ndash;21:00<br>Sat&ndash;Sun 09:00&ndash;17:00</dd>
             </dl>
-            <p class="info-note">Nothing is collected here: the form content is never sent or stored, and the site uses no cookies, no tracking and no JavaScript.</p>
+            <p class="info-note">Nothing is collected here: the site has no form, no cookies, no tracking and no JavaScript. Only your browser displays these pages.</p>
           </section>
 
-          <section class="form-card" aria-labelledby="form-title">
-            <h2 id="form-title">Send a message</h2>
-            <!-- The form is here for the design, not for sending: it has no
-                 action attribute, the send button is type="button" and the
-                 other one is type="reset", so nothing can leave the page
-                 (this is a static HTML/CSS site). -->
-            <form class="contact-form" aria-describedby="form-note">
-              <div class="form-row">
-                <div class="field">
-                  <label for="f-name">Name</label>
-                  <input id="f-name" name="name" type="text" autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="f-email">Email</label>
-                  <input id="f-email" name="email" type="email" autocomplete="email">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="f-phone">Phone <span class="hint">(optional)</span></label>
-                  <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-                </div>
-                <div class="field">
-                  <label for="f-interest">I&#x27;m interested in</label>
-                  <select id="f-interest" name="interest">
-                <option value="1">First trial class</option>
-                <option value="2">Monthly / Annual membership</option>
-                <option value="3">Café visit</option>
-                <option value="4">Other question</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="f-message">Message</label>
-                <textarea id="f-message" name="message" placeholder="Tell us what you&#x27;re looking for..."></textarea>
-              </div>
-              <div class="form-actions">
-                <button class="btn btn-primary form-submit" type="button">Send message</button>
-                <!-- a reset button is plain HTML: the browser empties every field
-                     by itself, so no script is needed -->
-                <button class="btn btn-outline form-reset" type="reset">Clear form</button>
-              </div>
-              <p class="form-note" id="form-note">This form is a design demonstration. The site is static (HTML and CSS, no server), so the button cannot send anything — please e-mail the studio instead.</p>
-            </form>
+          <!-- No form on this page, by design: a form that really sends data
+               needs a server, and this is a static HTML and CSS site. Booking
+               happens through the two links below instead. -->
+          <section class="booking-card" aria-labelledby="ct-write">
+            <h2 id="ct-write">How to book</h2>
+            <p class="booking-lead">Bookings and questions go by e-mail or phone. There is no form on this site: a form that sends data needs a server, and the whole site is static HTML and CSS.</p>
+            <h3 class="booking-steps-title">Three lines are enough</h3>
+            <ol class="booking-steps">
+              <li>The class or plan you are interested in</li>
+              <li>Two days and times that suit you</li>
+              <li>Your name and a phone number</li>
+            </ol>
             <div class="contact-actions">
-              <a class="btn btn-outline" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry">E-mail the studio</a>
+              <a class="btn btn-primary" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry">E-mail the studio</a>
               <a class="btn btn-outline" href="tel:+8615881132511">Call&nbsp;+86 158 8113 2511</a>
             </div>
-            <p class="contact-small">Send an e-mail instead. Tell us which class or coach you are interested in, the days that suit you and whether you are new to training; the studio replies within one working day.</p>
+            <p class="contact-small">We reply within one working day. The studio is on the second floor: bring training shoes or borrow a pair at reception.</p>
           </section>
         </div>
 
-        <p class="note">Fit &amp; Sip Studio is a student course project (Haaga-Helia). The site is built with HTML and CSS only: there is no server, no database and no JavaScript, so the form on the contact page is a design demonstration that cannot send anything. Address, prices and contact details are fictional examples for the assignment.</p>
+        <p class="note">Fit &amp; Sip Studio is a student course project (Haaga-Helia). The site is built with HTML and CSS only: there is no server, no database and no JavaScript. That is also why the site has no contact form — a form that really sends data needs a server, so booking here happens by e-mail and phone. Address, prices and contact details are fictional examples for the assignment.</p>
       </div>
     </section>
 

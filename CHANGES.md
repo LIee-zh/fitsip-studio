@@ -41,6 +41,7 @@ file with an inline stylesheet, and the images were still inlined.
 | 13 | `a11y-check.html` (a duplicate copy of the old page kept only for accessibility testing) was deleted | one source of truth, no duplicate site |
 | 14 | Weekday names, durations and coach labels are localised in all five languages | coherent user experience per language |
 | 15 | A **Clear form** button (`<button type="reset">`, plain HTML) sits next to *Send message* | visitors can empty the demonstration form in one click; a reset button needs no script, while a per-field clear button would require JavaScript and was therefore not added |
+| 16 | **The contact form was removed completely** and replaced by a "How to book" card: three numbered lines (class or plan, two suitable times, name and phone) plus `mailto:` and `tel:` buttons | final decision on the teacher's feedback: even a form with no `action` still looks like a form that could work. A static site cannot submit anything, so the page now shows only what it can really do. Booking by e-mail and phone is honest and needs no server |
 
 ### What stayed the same
 
@@ -51,9 +52,21 @@ file with an inline stylesheet, and the images were still inlined.
 
 ### Known limits (stated honestly)
 
-- The contact form cannot send anything, by design. Visitors are pointed to `mailto:` and
-  `tel:` instead.
+- There is **no contact form at all** now, by design: a form that really sends data needs a
+  server. The contact page explains this and offers `mailto:` and `tel:` instead.
 - The hero video is muted and has no audio track; there are no captions because there is no
   speech in it.
 - Five full language versions make the repository larger than a single page would be; that is
   intentional, since each language now has its own URL.
+
+### Where the earlier versions are
+
+| Tag | What it is |
+| --- | --- |
+| `v3-working-form` | the first submission: one page, JavaScript, a form that really posted to a database |
+| `v2-no-form-js` | the same page with the form deleted |
+| `v4-static-html-css` | the 25-page static rebuild |
+| `v4-form-nosubmit` | the static site with the demonstration form (no `action`, `type="button"`) and the Clear form button |
+| `v5-no-form` | **current**: the same site with the form removed and the booking card in its place |
+
+`git checkout v4-form-nosubmit -- .` restores the demonstration-form version.

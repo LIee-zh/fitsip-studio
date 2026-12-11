@@ -77,62 +77,30 @@
               <dt>운영 시간</dt>
               <dd>Mon&ndash;Fri 06:30&ndash;21:00<br>Sat&ndash;Sun 09:00&ndash;17:00</dd>
             </dl>
-            <p class="info-note">이 사이트는 아무 정보도 수집하지 않습니다. 양식 내용은 전송되거나 저장되지 않으며, 쿠키·추적·JavaScript도 사용하지 않습니다.</p>
+            <p class="info-note">이 사이트는 아무 정보도 수집하지 않습니다. 양식도, 쿠키도, 추적도, JavaScript도 없으며 브라우저가 페이지만 보여 줍니다.</p>
           </section>
 
-          <section class="form-card" aria-labelledby="form-title">
-            <h2 id="form-title">메시지 보내기</h2>
-            <!-- The form is here for the design, not for sending: it has no
-                 action attribute, the send button is type="button" and the
-                 other one is type="reset", so nothing can leave the page
-                 (this is a static HTML/CSS site). -->
-            <form class="contact-form" aria-describedby="form-note">
-              <div class="form-row">
-                <div class="field">
-                  <label for="f-name">이름</label>
-                  <input id="f-name" name="name" type="text" autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="f-email">이메일</label>
-                  <input id="f-email" name="email" type="email" autocomplete="email">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="f-phone">전화 <span class="hint">(선택 사항)</span></label>
-                  <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-                </div>
-                <div class="field">
-                  <label for="f-interest">관심 항목</label>
-                  <select id="f-interest" name="interest">
-                <option value="1">첫 체험 수업</option>
-                <option value="2">월간 / 연간 멤버십</option>
-                <option value="3">카페 방문</option>
-                <option value="4">기타 문의</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="f-message">메시지</label>
-                <textarea id="f-message" name="message" placeholder="찾고 있는 것을 알려주세요..."></textarea>
-              </div>
-              <div class="form-actions">
-                <button class="btn btn-primary form-submit" type="button">메시지 보내기</button>
-                <!-- a reset button is plain HTML: the browser empties every field
-                     by itself, so no script is needed -->
-                <button class="btn btn-outline form-reset" type="reset">양식 지우기</button>
-              </div>
-              <p class="form-note" id="form-note">이 양식은 디자인 시연용입니다. 이 사이트는 정적 페이지(HTML·CSS만 사용, 서버 없음)이므로 버튼으로 전송할 수 없습니다. 이메일로 연락해 주세요.</p>
-            </form>
+          <!-- No form on this page, by design: a form that really sends data
+               needs a server, and this is a static HTML and CSS site. Booking
+               happens through the two links below instead. -->
+          <section class="booking-card" aria-labelledby="ct-write">
+            <h2 id="ct-write">예약 방법</h2>
+            <p class="booking-lead">예약과 문의는 이메일이나 전화로 받습니다. 이 사이트에는 양식이 없습니다. 데이터를 실제로 보내는 양식에는 서버가 필요하고, 이 사이트는 HTML과 CSS만 사용하는 정적 페이지이기 때문입니다.</p>
+            <h3 class="booking-steps-title">이메일에 이 세 가지만 적어 주세요</h3>
+            <ol class="booking-steps">
+              <li>관심 있는 클래스나 멤버십</li>
+              <li>가능한 날짜와 시간 두 가지</li>
+              <li>이름과 전화번호</li>
+            </ol>
             <div class="contact-actions">
-              <a class="btn btn-outline" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry">이메일 보내기</a>
+              <a class="btn btn-primary" href="mailto:lieeoe_zzhzz@163.com?subject=Fit%20%26%20Sip%20Studio%20%E2%80%94%20class%20enquiry">이메일 보내기</a>
               <a class="btn btn-outline" href="tel:+8615881132511">전화&nbsp;+86 158 8113 2511</a>
             </div>
-            <p class="contact-small">대신 이메일로 알려 주세요. 원하는 수업이나 코치, 가능한 요일, 운동 경험 유무를 적어 주시면 영업일 기준 1일 안에 답변드립니다.</p>
+            <p class="contact-small">영업일 기준 하루 안에 답장합니다. 스튜디오는 2층이며, 운동화는 지참하거나 안내 데스크에서 빌릴 수 있습니다.</p>
           </section>
         </div>
 
-        <p class="note">Fit &amp; Sip Studio는 Haaga-Helia 학생 과제 프로젝트입니다. 사이트는 HTML과 CSS만으로 만들었고 서버·데이터베이스·JavaScript가 없기 때문에, 연락처 페이지의 양식은 전송되지 않는 디자인 시연입니다. 주소와 가격, 연락처는 과제용 가상 예시입니다.</p>
+        <p class="note">Fit &amp; Sip Studio는 Haaga-Helia 학생 과제 프로젝트입니다. 사이트는 HTML과 CSS만으로 만들었고 서버·데이터베이스·JavaScript가 없습니다. 그래서 이 사이트에는 문의 양식이 없습니다. 데이터를 실제로 보내는 양식에는 서버가 필요하므로 예약은 이메일과 전화로 받습니다. 주소와 가격, 연락처는 과제용 가상 예시입니다.</p>
       </div>
     </section>
 
