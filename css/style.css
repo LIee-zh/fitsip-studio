@@ -1,35 +1,10 @@
 @charset "utf-8";
 
 /* Fit & Sip Studio 样式表
-   页面只有 HTML 和 CSS，没有 JavaScript。语言切换和手机菜单用单选框加
-   兄弟选择器完成，菜单只按小标题分组，没有筛选、没有表单。 */
+   页面只有 HTML 和 CSS，没有 JavaScript。语言切换和手机菜单
+   都是用 :checked 选择器配合 ~ 兄弟选择器完成的。 */
 
-/* 1. 颜色和尺寸 */
-:root {
-  --navy: #0F4C81;          /* 主色 */
-  --navy-dark: #0B3A63;     /* 深一点的主色 */
-  --green: #17804F;         /* 绿色，按钮和标签用 */
-  --green-dark: #116039;    /* 深绿文字 */
-  --green-soft: #E7F3EC;    /* 浅绿底色 */
-  --amber: #B26A00;         /* 焦点描边颜色 */
-  --ink: #16202B;           /* 标题颜色 */
-  --text: #41505F;          /* 正文颜色 */
-  --text-soft: #5A6B7B;     /* 次要文字颜色 */
-  --line: #DCE3EA;          /* 分隔线 */
-  --bg: #F7F9FC;            /* 页面底色 */
-  --bg-alt: #EEF3F8;        /* 交替区块底色 */
-  --white: #FFFFFF;
-
-  --radius-s: 8px;
-  --radius-m: 16px;
-  --radius-pill: 999px;
-
-  --wrap: 1180px;           /* 版心宽度 */
-  --header-h: 68px;
-  --space: clamp(40px, 7vw, 84px);
-}
-
-/* 2. 基础样式 */
+/* 1. 基础样式 */
 *,
 *::before,
 *::after {
@@ -38,14 +13,13 @@
 
 html {
 
-  scroll-padding-top: calc(var(--header-h) + 12px);
-  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: #F7F9FC;
+  color: #41505F;
   font-family: "Segoe UI", "Helvetica Neue", Arial,
                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 17px;
@@ -55,19 +29,19 @@ body {
 }
 
 h1, h2, h3 {
-  color: var(--ink);
+  color: #16202B;
   line-height: 1.25;
   margin: 0 0 12px;
 }
 
-h1 { font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -0.01em; }
-h2 { font-size: clamp(24px, 2.8vw, 34px); }
+h1 { font-size: 40px; letter-spacing: -0.01em; }
+h2 { font-size: 28px; }
 h3 { font-size: 19px; }
 
 p { margin: 0 0 14px; }
 
 a {
-  color: var(--navy);
+  color: #0F4C81;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -79,7 +53,7 @@ img {
 }
 
 :focus {
-  outline: 3px solid var(--amber);
+  outline: 3px solid #B26A00;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -102,9 +76,9 @@ img {
   left: 16px;
   z-index: 200;
   padding: 10px 18px;
-  border-radius: var(--radius-s);
-  background: var(--navy);
-  color: var(--white);
+  border-radius: 8px;
+  background: #0F4C81;
+  color: #FFFFFF;
   text-decoration: none;
   font-weight: 600;
   transition: top 0.18s ease;
@@ -114,10 +88,10 @@ img {
   top: 12px;
 }
 
-/* 3. 顶栏和导航 */
+/* 2. 顶栏和导航 */
 .wrap {
   width: 100%;
-  max-width: var(--wrap);
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -125,17 +99,17 @@ img {
 .wrap-narrow { max-width: 820px; }
 
 .section {
-  padding: var(--space) 0;
+  padding: 64px 0;
 }
 
 .section-alt {
-  background: var(--bg-alt);
+  background: #EEF3F8;
 }
 
 .section-lead {
   max-width: 620px;
   margin-bottom: 28px;
-  color: var(--text-soft);
+  color: #5A6B7B;
 }
 
 .site-header {
@@ -143,22 +117,21 @@ img {
   top: 0;
   z-index: 100;
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #DCE3EA;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   gap: 20px;
-  min-height: var(--header-h);
+  min-height: 68px;
 }
 
 .brand {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  color: var(--ink);
+  color: #16202B;
   text-decoration: none;
   margin-right: auto;
 }
@@ -169,13 +142,13 @@ img {
   letter-spacing: 0.01em;
 }
 
-.brand-amp { color: var(--green); }
+.brand-amp { color: #17804F; }
 
 .brand-tag {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: #5A6B7B;
 }
 
 .site-nav {
@@ -184,7 +157,7 @@ img {
 }
 
 .site-nav a {
-  color: var(--text);
+  color: #41505F;
   text-decoration: none;
   font-size: 15px;
   padding: 6px 0;
@@ -193,15 +166,15 @@ img {
 
 .site-nav a:hover,
 .site-nav a:focus {
-  color: var(--navy);
-  border-bottom-color: var(--navy);
+  color: #0F4C81;
+  border-bottom-color: #0F4C81;
 }
 
 .langs {
   display: flex;
   gap: 4px;
   padding-left: 8px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid #DCE3EA;
 }
 
 .lang-input {
@@ -215,15 +188,15 @@ img {
 .lang {
   font-size: 13px;
   padding: 5px 9px;
-  border-radius: var(--radius-pill);
-  color: var(--text-soft);
+  border-radius: 999px;
+  color: #5A6B7B;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .lang:hover {
-  background: var(--bg-alt);
-  color: var(--navy);
+  background: #EEF3F8;
+  color: #0F4C81;
 }
 
 .nav-toggle {
@@ -234,8 +207,8 @@ img {
   display: none;
   width: 42px;
   height: 42px;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--line);
+  border-radius: 8px;
+  border: 1px solid #DCE3EA;
   cursor: pointer;
   position: relative;
 }
@@ -247,7 +220,7 @@ img {
   left: 50%;
   width: 18px;
   height: 2px;
-  background: var(--ink);
+  background: #16202B;
   border-radius: 2px;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -282,32 +255,32 @@ img {
 }
 
 .nav-toggle:focus + .nav-btn {
-  outline: 3px solid var(--amber);
+  outline: 3px solid #B26A00;
   outline-offset: 3px;
 }
 
-/* 4. 首屏 */
+/* 3. 首屏 */
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: center;
-  background: var(--navy);
-  color: var(--white);
+  background: #0F4C81;
+  color: #FFFFFF;
   overflow: hidden;
 }
 
 .hero-inner {
   position: relative;
   z-index: 1;
-  padding: clamp(48px, 9vw, 110px) 24px;
-  max-width: var(--wrap);
+  padding: 72px 24px;
+  max-width: 1180px;
   margin: 0 auto;
   width: 100%;
 }
 
 .hero h1 {
-  color: var(--white);
+  color: #FFFFFF;
   max-width: 15ch;
 }
 
@@ -344,10 +317,10 @@ img {
   z-index: 0;
 }
 
-/* 5. 关于和数据 */
+/* 4. 关于和数据 */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: 1.4fr 1fr;
   gap: 48px;
   align-items: start;
 }
@@ -362,36 +335,36 @@ img {
   align-items: baseline;
   gap: 12px;
   padding: 16px 20px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
+  background: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 16px;
 }
 
 .stat-num {
   font-size: 30px;
   font-weight: 700;
-  color: var(--navy);
+  color: #0F4C81;
   min-width: 2.2ch;
 }
 
 .stat-lab {
   font-size: 14px;
-  color: var(--text-soft);
+  color: #5A6B7B;
 }
 
-/* 6. 课程卡片 */
+/* 5. 课程卡片 */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
+  background: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 16px;
   padding: 22px;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
@@ -407,13 +380,13 @@ img {
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--green-dark);
+  color: #116039;
   margin-bottom: 10px;
 }
 
 .card-desc {
   font-size: 15px;
-  color: var(--text-soft);
+  color: #5A6B7B;
   flex: 1;
 }
 
@@ -422,7 +395,7 @@ img {
   align-self: flex-start;
 }
 
-/* 7. 按钮 */
+/* 6. 按钮 */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -431,7 +404,7 @@ img {
   min-height: 44px;
   padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -440,50 +413,48 @@ img {
 }
 
 .btn-primary {
-  background: var(--green);
-  color: var(--white);
+  background: #17804F;
+  color: #FFFFFF;
 }
 
-.btn-primary:hover { background: var(--green-dark); }
+.btn-primary:hover { background: #116039; }
 
 .btn-ghost {
   background: transparent;
-  color: var(--navy);
-  border-color: var(--navy);
+  color: #0F4C81;
+  border-color: #0F4C81;
 }
 
 .btn-ghost:hover {
-  background: var(--navy);
-  color: var(--white);
+  background: #0F4C81;
+  color: #FFFFFF;
 }
 
 .hero .btn-ghost {
-  color: var(--white);
+  color: #FFFFFF;
   border-color: rgba(255, 255, 255, 0.7);
 }
 
 .hero .btn-ghost:hover {
-  background: var(--white);
-  color: var(--navy);
+  background: #FFFFFF;
+  color: #0F4C81;
 }
 
-/* 8. 菜单和卡片 */
-.menu-group {
-  font-size: 13px;
-  letter-spacing: 0.12em;
+/* 7. 菜单 */
+.group-title {
+  font-size: 15px;
+  color: #5A6B7B;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-soft);
-  margin: 30px 0 12px;
+  margin: 28px 0 14px;
 }
-
-.menu-group:first-of-type { margin-top: 6px; }
 
 .menu-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
@@ -491,9 +462,9 @@ img {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
+  background: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 16px;
   padding: 20px;
 }
 
@@ -501,9 +472,9 @@ img {
   align-self: flex-start;
   font-size: 12px;
   font-weight: 600;
-  color: var(--green-dark);
-  background: var(--green-soft);
-  border-radius: var(--radius-pill);
+  color: #116039;
+  background: #E7F3EC;
+  border-radius: 999px;
   padding: 3px 10px;
 }
 
@@ -511,7 +482,7 @@ img {
 
 .item-desc {
   font-size: 15px;
-  color: var(--text-soft);
+  color: #5A6B7B;
   margin: 0;
 }
 
@@ -519,13 +490,13 @@ img {
   margin-top: 10px;
   font-size: 17px;
   font-weight: 700;
-  color: var(--navy);
+  color: #0F4C81;
 }
 
-/* 9. 会员 */
+/* 8. 会员 */
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   align-items: stretch;
 }
@@ -533,35 +504,35 @@ img {
 .plan {
   display: flex;
   flex-direction: column;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
+  background: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 16px;
   padding: 26px;
 }
 
 .plan-featured {
-  border-color: var(--green);
-  box-shadow: inset 0 4px 0 var(--green);
+  border-color: #17804F;
+  box-shadow: inset 0 4px 0 #17804F;
 }
 
 .plan-name {
   font-size: 15px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: #5A6B7B;
   margin-bottom: 6px;
 }
 
 .plan-price {
   font-size: 38px;
   font-weight: 700;
-  color: var(--ink);
+  color: #16202B;
   margin-bottom: 10px;
 }
 
 .plan-desc {
   font-size: 15px;
-  color: var(--text-soft);
+  color: #5A6B7B;
   flex: 1;
 }
 
@@ -573,16 +544,15 @@ img {
 .table-wrap {
   margin-top: 28px;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .plan-table {
   width: 100%;
   min-width: 560px;
   border-collapse: collapse;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
+  background: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 16px;
   overflow: hidden;
   font-size: 15px;
 }
@@ -594,26 +564,26 @@ img {
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: #5A6B7B;
 }
 
 .plan-table th,
 .plan-table td {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #DCE3EA;
   text-align: left;
 }
 
 .plan-table tbody th {
   font-weight: 600;
-  color: var(--ink);
+  color: #16202B;
   background: #F4F7FA;
   width: 34%;
 }
 
 .plan-table thead th {
-  background: var(--bg-alt);
-  color: var(--ink);
+  background: #EEF3F8;
+  color: #16202B;
   font-size: 14px;
   letter-spacing: 0.04em;
 }
@@ -623,11 +593,11 @@ img {
   border-bottom: 0;
 }
 
-/* 10. 常见问题 */
+/* 9. 常见问题 */
 .qa {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
+  background: #FFFFFF;
+  border: 1px solid #DCE3EA;
+  border-radius: 16px;
   padding: 0 20px;
   margin-bottom: 12px;
 }
@@ -637,19 +607,18 @@ img {
   cursor: pointer;
   padding: 18px 0;
   font-weight: 600;
-  color: var(--ink);
+  color: #16202B;
   display: flex;
   justify-content: space-between;
   gap: 16px;
 }
 
-.qa summary::-webkit-details-marker { display: none; }
 
 .qa summary::after {
   content: "+";
   font-size: 22px;
   line-height: 1;
-  color: var(--navy);
+  color: #0F4C81;
   transition: transform 0.2s ease;
 }
 
@@ -659,13 +628,13 @@ img {
 
 .qa p {
   margin: 0 0 18px;
-  color: var(--text-soft);
+  color: #5A6B7B;
 }
 
-/* 11. 到店信息和预约卡片 */
+/* 10. 到店信息 */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: 1fr;
   gap: 40px;
   align-items: start;
 }
@@ -678,71 +647,20 @@ img {
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: #5A6B7B;
   margin-top: 18px;
 }
 
 .facts dd {
   margin: 4px 0 0;
   font-size: 16px;
-  color: var(--ink);
+  color: #16202B;
 }
 
-.booking-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
-  padding: 26px;
-}
-
-.booking-lead {
-  font-size: 15px;
-  color: var(--text-soft);
-  margin-bottom: 18px;
-}
-
-/* 本页没有表单：预约卡片用三条说明加两个链接（邮件、电话）代替 */
-.booking-title {
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-  margin: 0 0 10px;
-}
-
-.booking-list {
-  margin: 0 0 22px;
-  padding-left: 20px;
-  list-style: decimal;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink);
-}
-
-.booking-list li { margin-bottom: 6px; }
-
-.booking-list li::marker {
-  color: var(--green);
-  font-weight: 700;
-}
-
-.booking-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.booking-note {
-  font-size: 13px;
-  color: var(--text-soft);
-  margin: 0;
-}
-
-/* 12. 页脚 */
+/* 11. 页脚 */
 .site-footer {
-  background: var(--white);
-  border-top: 1px solid var(--line);
+  background: #FFFFFF;
+  border-top: 1px solid #DCE3EA;
   padding: 30px 0;
 }
 
@@ -752,34 +670,34 @@ img {
   justify-content: space-between;
   gap: 10px;
   font-size: 14px;
-  color: var(--text-soft);
+  color: #5A6B7B;
 }
 
 .footer-note { margin: 0; }
 
+/* 12. 语言切换 */
 .en,
 .zh { display: inline; }
 
 #lang-en:checked ~ .page .zh,
 #lang-zh:checked ~ .page .en { display: none; }
 
-#lang-en:checked ~ .page label[for="lang-en"],
-#lang-zh:checked ~ .page label[for="lang-zh"] {
-  background: var(--navy);
-  color: var(--white);
+#lang-en:checked ~ .page .lang-en-btn,
+#lang-zh:checked ~ .page .lang-zh-btn {
+  background: #0F4C81;
+  color: #FFFFFF;
 }
 
-/* 13. 语言切换的焦点环 */
 .lang-input:focus ~ .page .langs {
-  outline: 3px solid var(--amber);
+  outline: 3px solid #B26A00;
   outline-offset: 3px;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
 }
 
-/* 14. 响应式 */
+/* 13. 响应式 */
 @media (max-width: 1180px) {
-  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* 平板：导航换成汉堡菜单 */
@@ -797,15 +715,15 @@ img {
 
   .site-nav {
     position: absolute;
-    top: var(--header-h);
+    top: 68px;
     left: 0;
     right: 0;
     display: none;
     flex-direction: column;
     gap: 0;
     padding: 8px 24px 18px;
-    background: var(--white);
-    border-bottom: 1px solid var(--line);
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCE3EA;
     box-shadow: 0 12px 24px rgba(15, 76, 129, 0.08);
   }
 
@@ -813,14 +731,14 @@ img {
 
   .site-nav a {
     padding: 12px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid #DCE3EA;
   }
 
   .site-nav a:last-child { border-bottom: 0; }
 
   .about-grid,
   .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 32px;
   }
 
@@ -833,7 +751,7 @@ img {
 
   .card-grid,
   .plan-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .hero-actions .btn { flex: 1 1 100%; }
@@ -841,7 +759,7 @@ img {
 
 /* 小屏手机 */
 @media (max-width: 520px) {
-  .menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .menu-grid { grid-template-columns: 1fr; }
 
   .wrap { padding: 0 18px; }
 
