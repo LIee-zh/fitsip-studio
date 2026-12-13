@@ -1,8 +1,8 @@
 @charset "utf-8";
 
 /* Fit & Sip Studio 样式表
-   页面只有 HTML 和 CSS，没有 JavaScript。语言切换和手机菜单
-   都是用 :checked 选择器配合 ~ 兄弟选择器完成的。 */
+   页面只有 HTML 和 CSS，没有 JavaScript。语言切换
+   是用 :checked 选择器配合 ~ 兄弟选择器完成的。 */
 
 /* 1. 基础样式 */
 *,
@@ -197,66 +197,6 @@ img {
 .lang:hover {
   background: #EEF3F8;
   color: #0F4C81;
-}
-
-.nav-toggle {
-  display: none;
-}
-
-.nav-btn {
-  display: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  border: 1px solid #DCE3EA;
-  cursor: pointer;
-  position: relative;
-}
-
-.nav-lines,
-.nav-lines::before,
-.nav-lines::after {
-  position: absolute;
-  left: 50%;
-  width: 18px;
-  height: 2px;
-  background: #16202B;
-  border-radius: 2px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.nav-lines {
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.nav-lines::before {
-  content: "";
-  left: 0;
-  top: -6px;
-}
-
-.nav-lines::after {
-  content: "";
-  left: 0;
-  top: 6px;
-}
-
-.nav-toggle:checked + .nav-btn .nav-lines {
-  background: transparent;
-}
-
-.nav-toggle:checked + .nav-btn .nav-lines::before {
-  transform: translateY(6px) rotate(45deg);
-}
-
-.nav-toggle:checked + .nav-btn .nav-lines::after {
-  transform: translateY(-6px) rotate(-45deg);
-}
-
-.nav-toggle:focus + .nav-btn {
-  outline: 3px solid #B26A00;
-  outline-offset: 3px;
 }
 
 /* 3. 首屏 */
@@ -700,41 +640,25 @@ img {
   .menu-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* 平板：导航换成汉堡菜单 */
+/* 平板：导航换到第二行，链接直接显示 */
 @media (max-width: 900px) {
-  .nav-btn { display: block; }
-
-  .nav-toggle {
-    display: block;
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
   }
 
   .site-nav {
-    position: absolute;
-    top: 68px;
-    left: 0;
-    right: 0;
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 24px 18px;
-    background: #FFFFFF;
-    border-bottom: 1px solid #DCE3EA;
-    box-shadow: 0 12px 24px rgba(15, 76, 129, 0.08);
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-bottom: 10px;
   }
-
-  .nav-toggle:checked ~ .site-nav { display: flex; }
 
   .site-nav a {
-    padding: 12px 0;
-    border-bottom: 1px solid #DCE3EA;
+    font-size: 14px;
+    padding: 4px 0;
   }
-
-  .site-nav a:last-child { border-bottom: 0; }
 
   .about-grid,
   .contact-grid {
